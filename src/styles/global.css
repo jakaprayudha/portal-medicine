@@ -564,3 +564,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--em-d)}
 @media(max-width:1000px){.cpl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cp-list{grid-template-columns:minmax(0,1fr)}.cp-h{grid-template-columns:minmax(0,1fr)}}
 .cp-more{margin-top:12px;color:var(--mute);font-size:14.5px;font-weight:500}
+.cp-dev{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cp.dv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(160deg,#ffe3ea,#fff 50%)}
+.cp.dv:nth-child(2){background:linear-gradient(160deg,#dbeeff,#fff 50%)}
+.cp-k{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-weight:800;font-size:18px;background:#fff;color:#a3284c;box-shadow:var(--sh)}
+.cp.dv:nth-child(2) .cp-k{color:#2563a8}
+.cp.dv h3{font-size:21px;margin:8px 0 4px}.cp.dv p{color:var(--mute);font-size:15px}
+@media(max-width:700px){.cp-dev{grid-template-columns:minmax(0,1fr)}}

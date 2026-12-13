@@ -25,6 +25,11 @@ export const SATUSEHAT = {
   ] as [string, string][],
 };
 
+export const DEVICES: [string, string, string][] = [
+  ['PACS', 'Philips Vue PACS', 'Seluruh modality radiologi, gambar & ekspertise kembali ke RME'],
+  ['LIS', 'BYOSIS', 'Order dan hasil laboratorium dua arah tanpa input ulang'],
+];
+
 export const BPJS: [string, string][] = [
   ['VClaim', 'Cek peserta, SEP, rujukan, surat kontrol, SPRI'],
   ['Antrean Online', 'Mobile JKN, task ID, kuota dan jadwal dokter'],

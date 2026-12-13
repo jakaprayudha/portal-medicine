@@ -12,7 +12,7 @@ import Compliance from '../components/Compliance.astro';
 import CountUp from '../components/CountUp.astro';
 import { HERO } from '../data/wrapped';
 
-const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','RME BPJS','Apotek Online','Fingerprint BPJS','SATUSEHAT 19/19','INA-CBG','iDRG','PACS','LIS','Tanda tangan elektronik'];
+const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','RME BPJS','Apotek Online','Fingerprint BPJS','SATUSEHAT 19/19','INA-CBG','iDRG','Philips Vue PACS','LIS BYOSIS','Tanda tangan elektronik'];
 const INT: [string, string, string, string, string][] = [
   ['#17b3ac','VC','BPJS Kesehatan','VClaim & SEP','Cek peserta, SEP, rujukan, surat kontrol, dan SPRI dari pendaftaran.'],
   ['#17b3ac','JKN','BPJS Kesehatan','Antrean Online & Mobile JKN','Antrean dan task ID terkirim otomatis, atur kuota & blokir jadwal.'],
@@ -22,15 +22,15 @@ const INT: [string, string, string, string, string][] = [
   ['#17b3ac','RM','BPJS Kesehatan','RME BPJS','Rekam medis elektronik pasien JKN terkirim ke BPJS otomatis.'],
   ['#0b6bcb','SS','Kemenkes','SATUSEHAT 19/19 resource','Semua indikator terpenuhi: kunjungan, diagnosis, resep, lab, radiologi, hingga episode perawatan.'],
   ['#0b6bcb','CBG','Kemenkes','INA-CBG & iDRG','Grouping dan berkas klaim sesuai ketentuan tarif terbaru.'],
-  ['#d6336c','PX','Alat medis','PACS radiologi','Order ke modality, gambar & hasil tampil di RME dan casemix.'],
-  ['#d6336c','LIS','Alat medis','LIS laboratorium','Bridging dua arah dengan sistem dan analyzer lab.'],
+  ['#d6336c','PX','Radiologi','PACS Philips Vue','Terintegrasi dengan Philips Vue PACS untuk seluruh modality. Gambar & ekspertise tampil di RME dan casemix.'],
+  ['#d6336c','LIS','Laboratorium','LIS BYOSIS','Bridging dua arah dengan LIS BYOSIS: order terkirim, hasil kembali ke RME tanpa input ulang.'],
   ['#334155','TTE','Keamanan','Tanda tangan elektronik','Dokumen klinis ditandatangani digital, status via webhook.'],
   ['#334155','RT','Infrastruktur','Notifikasi realtime','Notifikasi instan antar unit dan cache untuk jam sibuk.'],
 ];
 const PLANS: [string, string, string, string[], boolean][] = [
   ['Klinik utama & RS kecil','Esensial','Inti pelayanan dan bridging BPJS untuk mulai cepat.',['Admisi, antrean, kiosk & fingerprint','Rawat jalan, IGD, rawat inap, RME','Farmasi, laboratorium, radiologi','Kasir, VClaim, Antrean Online, SATUSEHAT','Logistik, inventaris, HRD dasar'],false],
-  ['Rumah sakit tipe C & B','Profesional','Untuk RS dengan layanan khusus dan casemix.',['Semua di Esensial','Intensive, VK, kamar operasi, hemodialisa','Casemix INA-CBG & berkas klaim','Bridging LIS ke alat laboratorium','Akuntansi, keuangan, remunerasi'],true],
-  ['RS besar & jaringan','Enterprise','Integrasi penuh dan otomasi tingkat lanjut.',['Semua di Profesional','PACS radiologi & hasil via tautan','Tanda tangan elektronik dokumen','iDRG, notifikasi realtime, audit log','Kustomisasi alur & pendampingan khusus'],false],
+  ['Rumah sakit tipe C & B','Profesional','Untuk RS dengan layanan khusus dan casemix.',['Semua di Esensial','Intensive, VK, kamar operasi, hemodialisa','Casemix INA-CBG & berkas klaim','Bridging LIS BYOSIS ke laboratorium','Akuntansi, keuangan, remunerasi'],true],
+  ['RS besar & jaringan','Enterprise','Integrasi penuh dan otomasi tingkat lanjut.',['Semua di Profesional','PACS Philips Vue & hasil via tautan','Tanda tangan elektronik dokumen','iDRG, notifikasi realtime, audit log','Kustomisasi alur & pendampingan khusus'],false],
 ];
 const FAQ: [string, string][] = [
   ['Apakah sudah bridging dengan BPJS Kesehatan?','Ya, seluruh layanan BPJS sudah terhubung: VClaim (SEP, rujukan, surat kontrol), Antrean Online dan Mobile JKN, Aplicares, PCare, i-Care, RME BPJS, Apotek Online, serta verifikasi fingerprint di loket dan anjungan.'],
@@ -43,7 +43,7 @@ const FAQ: [string, string][] = [
 const bedsMini = Array.from({ length: 48 }, (_, i) => ((i * 37 + 11) % 17 < 5 ? 'f' : (i * 37 + 11) % 17 === 9 ? 'c' : ''));
 
 const title = `${SITE.name} · SIMRS lengkap terintegrasi BPJS & SATUSEHAT`;
-const description = 'SIMRS lengkap: RME, antrean online, bridging BPJS VClaim, SATUSEHAT, PACS, LIS, casemix INA-CBG & iDRG, farmasi hingga akuntansi dalam satu sistem.';
+const description = 'SIMRS lengkap: RME, antrean online, bridging BPJS VClaim, SATUSEHAT, PACS Philips Vue, LIS BYOSIS, casemix INA-CBG & iDRG, farmasi hingga akuntansi dalam satu sistem.';
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -61,7 +61,7 @@ const jsonld = {
     <div class="top">
       <span class="pill fade"><b>Baru</b> Obat kronis, PACS &amp; tanda tangan elektronik</span>
       <h1 class="fade d1"><span>Rumah sakit berjalan lebih cepat</span> dalam satu sistem</h1>
-      <p class="lead fade d2">SIMRS lengkap dari anjungan sampai klaim BPJS. Rekam medis elektronik, penunjang, farmasi, kasir, dan akuntansi saling terhubung, sudah bridging BPJS, SATUSEHAT, dan PACS.</p>
+      <p class="lead fade d2">SIMRS lengkap dari anjungan sampai klaim BPJS. Rekam medis elektronik, penunjang, farmasi, kasir, dan akuntansi saling terhubung, sudah bridging BPJS, SATUSEHAT, PACS Philips Vue, dan LIS BYOSIS.</p>
       <div class="cta fade d3">
         <a class="btn b1" href="#demo">Jadwalkan demo gratis <Icon name="arrow" w={2.4} /></a>
         <a class="btn b2" href="#fitur">Lihat fitur</a>
@@ -112,7 +112,7 @@ const jsonld = {
       <a class="bc w2" href="/modul/radiologi/" style="text-decoration:none;color:inherit">
         <span class="badge">Radiologi</span>
         <h3>Hasil PACS langsung di RME</h3>
-        <p>Gambar dan ekspertise kembali otomatis, bisa dicetak PDF atau dibagikan lewat tautan.</p>
+        <p>Terintegrasi Philips Vue PACS untuk seluruh modality. Gambar dan ekspertise kembali otomatis, bisa dicetak PDF atau dibagikan lewat tautan.</p>
         <svg class="vis xray" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" rx="16" fill="#10393a"/><g fill="none" stroke="#7ef0bf" stroke-linecap="round" opacity=".85"><path d="M150 20v112" stroke-width="5"/><path d="M146 40c-30-4-58 4-74 18M146 56c-30-4-60 6-76 22M146 72c-30-2-58 8-72 26M146 88c-26 0-50 10-62 26" stroke-width="3"/><path d="M154 40c30-4 58 4 74 18M154 56c30-4 60 6 76 22M154 72c30-2 58 8 72 26M154 88c26 0 50 10 62 26" stroke-width="3"/></g><rect x="206" y="14" width="80" height="24" rx="12" fill="#17b3ac"/><text x="246" y="30" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">Ekspertise ✓</text></svg>
       </a>
       <a class="bc w2" href="/modul/anjungan/" style="text-decoration:none;color:inherit">
@@ -132,9 +132,9 @@ const jsonld = {
       </a>
       <a class="bc w2" href="/modul/laboratorium/" style="text-decoration:none;color:inherit">
         <span class="badge">Penunjang</span>
-        <h3>Bridging laboratorium (LIS)</h3>
-        <p>Order dari poli dan rawat inap masuk ke analyzer, hasil kembali tanpa input ulang.</p>
-        <div class="vis flowmini"><span>Poli</span><i></i><span>LIS</span><i></i><span>RME</span></div>
+        <h3>Bridging LIS BYOSIS</h3>
+        <p>Order dari poli dan rawat inap masuk ke LIS BYOSIS, hasil kembali tanpa input ulang.</p>
+        <div class="vis flowmini"><span>Poli</span><i></i><span>BYOSIS</span><i></i><span>RME</span></div>
       </a>
       <a class="bc w3" href="/modul/casemix/" style="text-decoration:none;color:inherit">
         <span class="badge">Casemix</span>

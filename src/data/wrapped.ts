@@ -47,7 +47,7 @@ export const NEW_FEATURES = ['Casemix bundle', 'Resource baru SATUSEHAT', 'Bridg
 export const ROADMAP: { t: string; i: string; x: string[] }[] = [
   { t: 'Roadmap Medicine', i: 'chart', x: ['iDRG penuh', 'Modul laporan manajemen', 'Integrasi E-Klaim', 'Aplikasi mobile pasien'] },
   { t: 'AI untuk layanan kesehatan', i: 'sparkle', x: ['Ringkasan rekam medis otomatis', 'Bantuan koding diagnosis', 'Prediksi pasien tidak hadir'] },
-  { t: 'Integrasi lebih luas', i: 'grid', x: ['LIS dan PACS', 'E-klaim asuransi swasta', 'SATUSEHAT lanjutan'] },
+  { t: 'Integrasi lebih luas', i: 'grid', x: ['LIS dan PACS vendor lainnya', 'E-klaim asuransi swasta', 'SATUSEHAT lanjutan'] },
   { t: 'Lebih aman dan andal', i: 'shield', x: ['Audit log menyeluruh', 'Two-factor authentication (2FA)'] },
 ];
 
