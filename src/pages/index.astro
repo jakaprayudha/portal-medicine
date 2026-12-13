@@ -7,6 +7,9 @@ import Journey from '../components/home/Journey.astro';
 import DemoForm from '../components/home/DemoForm.astro';
 import { MODS } from '../data/modules';
 import { SITE } from '../data/site';
+import Num from '../components/Num.astro';
+import CountUp from '../components/CountUp.astro';
+import { HERO } from '../data/wrapped';
 
 const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','Fingerprint BPJS','SATUSEHAT','INA-CBG','iDRG','PACS','LIS','Tanda tangan elektronik'];
 const INT: [string, string, string, string, string][] = [
@@ -76,11 +79,12 @@ const jsonld = {
 </section>
 
 <section class="band" style="padding-bottom:0">
-  <div class="wrap stats">
-    <div class="st"><strong>{MODS.length}</strong><span>modul siap pakai</span></div>
-    <div class="st"><strong>{INT.length}</strong><span>integrasi nasional &amp; alat medis</span></div>
-    <div class="st"><strong>7</strong><span>tahap alur pasien terhubung</span></div>
-    <div class="st"><strong>1</strong><span>basis data untuk semua unit</span></div>
+  <div class="wrap">
+    <div class="stats">
+      {HERO.map(x => <div class="st"><strong><Num s={x} /></strong><span>{x.l}</span></div>)}
+      <div class="st"><strong>99,9%</strong><span>uptime server sepanjang 2026</span></div>
+    </div>
+    <p class="st-more"><a href="/wrapped-2026/">Lihat Medicine Wrapped 2026 <Icon name="arrow" /></a></p>
   </div>
 </section>
 
@@ -235,4 +239,5 @@ const jsonld = {
   </div>
 </section>
 
+<CountUp />
 </Base>

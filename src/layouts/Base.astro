@@ -72,6 +72,10 @@ const href = (id: string) => (home ? `#${id}` : id === 'modul' ? '/modul/' : `/#
       <nav aria-label="Kategori modul">
         {CATS.map(c => <a href={`/modul/#${catSlug(c)}`}>{c}</a>)}
       </nav>
+      <nav aria-label="Informasi">
+        <a href="/wrapped-2026/">Medicine Wrapped 2026</a>
+        <a href="/kebijakan-privasi/">Kebijakan privasi</a>
+      </nav>
       <span>© {new Date().getFullYear()} {SITE.name} · SIMRS</span>
     </div>
   </footer>

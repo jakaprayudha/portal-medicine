@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Num from '../../components/Num.astro';
+import CountUp from '../../components/CountUp.astro';
+import { SITE } from '../../data/site';
+import { YEAR, HERO, YEARLY, INTEG, TOP, OPS, JOBS, NEW_FEATURES, ROADMAP } from '../../data/wrapped';
+
+const title = `Medicine Wrapped ${YEAR}: angka dan pencapaian SIMRS · ${SITE.name}`;
+const description = `Rangkuman ${YEAR}: 40+ rumah sakit dan klinik, 2.177 pengguna aktif, 686 ribu pasien terdaftar, 1,39 juta panggilan API BPJS, dan 11,9 juta catatan SATUSEHAT.`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, description, inLanguage: 'id-ID', url: abs(`/wrapped-${YEAR}/`) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Beranda', '/'], [`Medicine Wrapped ${YEAR}`, `/wrapped-${YEAR}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld}
+  search={`Medicine Wrapped ${YEAR}: statistik pemakaian SIMRS Medicine selama ${YEAR}, integrasi nasional, pencapaian, dan roadmap ${YEAR + 1}.`}>
+<section class="dh soft wr-hero">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div class="head c" style="margin-bottom:0;max-width:820px">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><span>Wrapped {YEAR}</span></nav>
+      <span class="eyb">Medicine Wrapped {YEAR}</span>
+      <h1>Satu tahun Medicine <span class="hl">dalam angka</span></h1>
+      <p class="lead">Dari rumah sakit besar sampai klinik, satu sistem yang sama. Ini yang terjadi di balik layar pelayanan sepanjang {YEAR}.</p>
+    </div>
+    <div class="wr-big">
+      {HERO.map(s => (
+        <div class="wb">
+          <span class="wi"><Icon name={s.i} /></span>
+          <strong><Num s={s} /></strong>
+          <b>{s.l}</b><small>{s.s}</small>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Angka tahun ini</span><h2>Pelayanan yang tercatat digital</h2>
+      <p class="lead">Rekam medis, kunjungan, resep, dan tagihan tersimpan di satu basis data, siap diaudit kapan saja.</p></div>
+    <div class="wr-grid">
+      {YEARLY.map(s => <div class="wc"><span class="wi"><Icon name={s.i} /></span><strong><Num s={s} /></strong><span>{s.l}</span></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyb">The integration era</span><h2>Satu sistem, lima pintu integrasi nasional</h2>
+      <p class="lead">Bridging berjalan otomatis di latar belakang. Petugas tidak perlu input ulang ke aplikasi lain.</p></div>
+    <div class="wr-int">
+      {INTEG.map(s => <div class="wc"><span class="wi"><Icon name={s.i} /></span><div><span class="wl2">{s.l}</span><strong><Num s={s} /></strong><small>{s.s}</small></div></div>)}
+      <div class="wc"><span class="wi"><Icon name="cal" /></span><div><span class="wl2">Antrean Online</span><strong style="font-size:22px">Terhubung</strong><small>di seluruh rumah sakit pengguna</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap wr-two">
+    <div>
+      <div class="head"><span class="eyb">Fitur paling sering dipakai</span><h2>Your most played features</h2></div>
+      <ol class="wr-top">
+        {TOP.map((t, i) => <li><em>{i + 1}</em><span class="wi"><Icon name={t.i} /></span><b>{t.l}</b><span class="v"><strong>{t.v}</strong><small>{t.u}</small></span></li>)}
+      </ol>
+    </div>
+    <div>
+      <div class="head"><span class="eyb">Pencapaian terbesar</span><h2>Biggest achievement</h2></div>
+      <div class="wr-ach">
+        <div class="wc col">
+          <b>Kepatuhan klaim BPJS naik</b>
+          <p>Fitur casemix bundle otomatis menggabungkan PDF klaim di latar belakang.</p>
+          <div class="bar"><span style="--w:78%"><i>78%</i></span><span class="on" style="--w:99%"><i>99%</i></span></div>
+          <small>Kelengkapan berkas klaim, sebelum dan sesudah</small>
+        </div>
+        <div class="wc col">
+          <b>Pendaftaran lebih cepat</b>
+          <p>Antrean online, layar tempat tidur real-time, dan bundle klaim otomatis.</p>
+          <strong class="big"><Num s={{ n: 8, suf: ' menit', l: '', i: '' }} /></strong>
+          <small>rata-rata waktu pendaftaran yang dihemat per pasien</small>
+        </div>
+        <div class="wc col">
+          <b>Fitur dan integrasi baru {YEAR}</b>
+          <div class="tags g">{NEW_FEATURES.map(f => <span>{f}</span>)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Behind the system</span><h2>Tim yang menjaga sistem tetap jalan</h2>
+      <p class="lead">Pembaruan rutin, perbaikan cepat, dan pemantauan server, termasuk malam dan akhir pekan.</p></div>
+    <div class="wr-grid">
+      {OPS.map(s => <div class="wc"><span class="wi"><Icon name={s.i} /></span><strong><Num s={s} /></strong><span>{s.l}</span>{s.s && <small>{s.s}</small>}</div>)}
+    </div>
+    <div class="wr-jobs"><b>Job terjadwal</b>{JOBS.map(j => <span><Icon name="check" />{j}</span>)}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head c"><span class="eyb">See you in {YEAR + 1}</span><h2>Roadmap {YEAR + 1}</h2>
+      <p class="lead">Yang sedang kami siapkan untuk rumah sakit pengguna Medicine.</p></div>
+    <div class="wr-road">
+      {ROADMAP.map(r => <div class="wc col"><span class="wi"><Icon name={r.i} /></span><b>{r.t}</b><ul>{r.x.map(x => <li><Icon name="check" />{x}</li>)}</ul></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="cb">
+    <div><h2 style="font-size:clamp(26px,3vw,38px)">Jadikan rumah sakit Anda bagian dari angka {YEAR + 1}</h2><p>Jadwalkan demo gratis, kami tunjukkan alurnya dengan data contoh.</p></div>
+    <a class="btn b1" href="/#demo" data-demo>Jadwalkan demo gratis <Icon name="arrow" /></a>
+  </div></div>
+</section>
+<CountUp />
+</Base>

@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, waLink, waNumber } from '../../data/site';
+
+const UPDATED = '13 Desember 2026';
+const owner = SITE.company || SITE.name;
+const title = `Kebijakan Privasi · ${SITE.name}`;
+const description = `Cara ${SITE.name} mengumpulkan, memakai, dan melindungi data pribadi pengunjung situs, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.`;
+const wa = waLink(`Halo tim ${SITE.name}, saya ingin mengajukan permintaan terkait data pribadi saya.`);
+const waShown = waNumber().replace(/^62/, '0').replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3');
+const TOC = [['data', 'Data yang dikumpulkan'], ['cara', 'Cara pengumpulan'], ['tujuan', 'Tujuan'], ['dasar', 'Dasar pemrosesan'], ['berbagi', 'Pihak ketiga'], ['simpan', 'Penyimpanan'], ['hak', 'Hak Anda'], ['aman', 'Keamanan'], ['simrs', 'Data pasien di SIMRS'], ['kontak', 'Kontak']];
+---
+<Base title={title} description={description}
+  search={`Kebijakan privasi situs ${SITE.name}: data formulir demo, WhatsApp, penyimpanan, dan hak subjek data menurut UU PDP.`}>
+<section class="dh soft">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><span>Kebijakan privasi</span></nav>
+      <h1>Kebijakan Privasi</h1>
+      <p class="lead">Kami hanya meminta data yang diperlukan untuk menjawab permintaan Anda, dan tidak pernah menjualnya. Halaman ini menjelaskan apa yang kami kumpulkan dan hak Anda atas data tersebut.</p>
+      <p style="margin-top:14px;color:var(--mute);font-size:14.5px">Terakhir diperbarui: {UPDATED}</p>
+      <nav class="toc" aria-label="Daftar isi">{TOC.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <article class="prose">
+    <p>Kebijakan ini berlaku untuk situs web {SITE.name} (selanjutnya "kami"). Kami memproses data pribadi sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) dan peraturan terkait. Dengan memakai formulir di situs ini, Anda menyetujui pemrosesan data seperti dijelaskan di bawah.</p>
+
+    <h2 id="data">1. Data yang kami kumpulkan</h2>
+    <p>Melalui formulir <b>Jadwalkan demo</b>, Anda dapat memberikan:</p>
+    <ul>
+      <li>nama lengkap;</li>
+      <li>nomor WhatsApp atau telepon;</li>
+      <li>nama rumah sakit atau klinik dan tipe fasilitas;</li>
+      <li>modul yang diminati dan pesan tambahan yang Anda tulis.</li>
+    </ul>
+    <p>Kami tidak meminta data kesehatan, nomor KTP, atau data pribadi spesifik lainnya melalui situs ini. Mohon tidak menuliskan data pasien di kolom pesan.</p>
+
+    <h2 id="cara">2. Cara data dikumpulkan</h2>
+    <div class="box"><b>Formulir tidak menyimpan data di server kami.</b> Saat Anda menekan tombol kirim, browser menyusun pesan dan membuka WhatsApp. Data baru sampai kepada kami setelah Anda sendiri menekan <i>Kirim</i> di WhatsApp.</div>
+    <ul>
+      <li><b>Penyimpanan sesi browser.</b> Situs memakai <i>sessionStorage</i> untuk mengingat modul yang sedang Anda lihat (agar formulir terisi otomatis) dan apakah petunjuk WhatsApp sudah ditampilkan. Data ini tetap di perangkat Anda dan terhapus saat tab ditutup.</li>
+      <li><b>Cookie dan analitik.</b> Saat ini situs tidak memasang cookie pelacak maupun layanan analitik pihak ketiga. Bila kelak kami menambahkannya, kebijakan ini akan diperbarui lebih dulu.</li>
+      <li><b>Log server.</b> Penyedia hosting dapat mencatat data teknis standar (alamat IP, jenis browser, waktu akses) untuk keamanan dan pemeliharaan.</li>
+    </ul>
+
+    <h2 id="tujuan">3. Tujuan pemakaian data</h2>
+    <ul>
+      <li>menghubungi Anda untuk menjadwalkan demo dan menjawab pertanyaan;</li>
+      <li>menyiapkan penawaran yang sesuai dengan kebutuhan fasilitas Anda;</li>
+      <li>tindak lanjut komunikasi terkait permintaan tersebut.</li>
+    </ul>
+    <p>Kami tidak menjual, menyewakan, atau memperdagangkan data pribadi Anda.</p>
+
+    <h2 id="dasar">4. Dasar pemrosesan</h2>
+    <p>Kami memproses data berdasarkan <b>persetujuan</b> yang Anda berikan saat mengirim pesan, serta untuk <b>memenuhi permintaan Anda</b> sebelum adanya perjanjian kerja sama. Anda dapat menarik persetujuan kapan saja (lihat bagian Hak Anda).</p>
+
+    <h2 id="berbagi">5. Pihak ketiga</h2>
+    <ul>
+      <li><b>WhatsApp (Meta).</b> Pesan dikirim melalui layanan WhatsApp, sehingga kebijakan privasi WhatsApp juga berlaku untuk pesan tersebut.</li>
+      <li><b>Penyedia hosting</b> situs, sebatas data teknis pada log server.</li>
+      <li><b>Otoritas berwenang</b>, hanya bila diwajibkan oleh hukum.</li>
+    </ul>
+
+    <h2 id="simpan">6. Lama penyimpanan</h2>
+    <p>Data disimpan selama diperlukan untuk menindaklanjuti permintaan Anda. Bila tidak berlanjut ke kerja sama, data dihapus paling lambat 2 (dua) tahun sejak komunikasi terakhir, atau lebih cepat bila Anda memintanya.</p>
+
+    <h2 id="hak">7. Hak Anda sebagai subjek data</h2>
+    <p>Sesuai UU PDP, Anda berhak untuk:</p>
+    <ul>
+      <li>mendapatkan informasi tentang tujuan dan dasar pemrosesan data;</li>
+      <li>mengakses dan memperoleh salinan data pribadi Anda;</li>
+      <li>memperbaiki data yang keliru atau tidak lengkap;</li>
+      <li>meminta penghapusan data;</li>
+      <li>menarik persetujuan pemrosesan;</li>
+      <li>mengajukan keberatan atau keluhan atas pemrosesan data.</li>
+    </ul>
+    <p>Ajukan permintaan melalui kontak di bawah. Kami akan menanggapinya dalam jangka waktu yang ditetapkan UU PDP.</p>
+
+    <h2 id="aman">8. Keamanan</h2>
+    <p>Akses ke percakapan dan data calon pelanggan dibatasi hanya untuk tim yang menangani permintaan. Situs dilayani melalui koneksi terenkripsi (HTTPS). Bila terjadi kegagalan pelindungan data pribadi, kami akan memberi tahu Anda dan otoritas terkait sesuai ketentuan UU PDP.</p>
+
+    <h2 id="simrs">9. Data pasien di aplikasi SIMRS</h2>
+    <p>Kebijakan ini hanya untuk situs web. Data pasien yang dikelola di aplikasi SIMRS {SITE.name} berada di bawah kendali rumah sakit atau klinik pengguna sebagai pengendali data. Dalam hal ini kami bertindak sebagai prosesor data sesuai perjanjian dengan masing-masing fasilitas, termasuk ketentuan kerahasiaan rekam medis.</p>
+
+    <h2 id="kontak">10. Kontak</h2>
+    <p>Untuk pertanyaan atau permintaan terkait data pribadi, hubungi {owner}:</p>
+    <ul>
+      {wa && <li>WhatsApp: <a href={wa} target="_blank" rel="noopener">{waShown}</a></li>}
+      {SITE.email && <li>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+      {SITE.address && <li>Alamat: {SITE.address}</li>}
+    </ul>
+    <p>Kami dapat memperbarui kebijakan ini sewaktu-waktu. Perubahan berlaku sejak tanggal pembaruan yang tercantum di atas.</p>
+  </article>
+</section>
+</Base>

@@ -1,0 +1,6 @@
+---
+import { fmt, type Stat } from '../data/wrapped';
+interface Props { s: Stat }
+const { s } = Astro.props;
+---
+<span class="num" data-n={s.n} data-d={s.dec ?? 0} data-pre={s.pre ?? ''} data-suf={s.suf ?? ''}>{fmt(s)}</span>
