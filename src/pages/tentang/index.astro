@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Num from '../../components/Num.astro';
 import CountUp from '../../components/CountUp.astro';
+import Clients from '../../components/Clients.astro';
 import { SITE } from '../../data/site';
 import { MODS } from '../../data/modules';
 import { YEAR, HERO } from '../../data/wrapped';
@@ -60,6 +61,10 @@ const STEPS = [
       <p>{SITE.name} hadir untuk menyatukan semua itu. Dari anjungan mandiri sampai klaim BPJS, setiap langkah tercatat sekali dan langsung tersedia bagi unit berikutnya. Hasilnya terlihat dari angka {YEAR}: kelengkapan berkas klaim naik dari 78% menjadi 99%, dan waktu pendaftaran rata-rata hemat 8 menit per pasien.</p>
     </div>
   </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><Clients title="Rumah sakit yang bekerja bersama kami" /></div>
 </section>
 
 <section class="band" style="background:var(--bg2)">

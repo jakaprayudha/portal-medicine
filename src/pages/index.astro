@@ -9,6 +9,7 @@ import { MODS } from '../data/modules';
 import { SITE } from '../data/site';
 import Num from '../components/Num.astro';
 import Compliance from '../components/Compliance.astro';
+import Clients from '../components/Clients.astro';
 import CountUp from '../components/CountUp.astro';
 import { HERO } from '../data/wrapped';
 
@@ -87,6 +88,7 @@ const jsonld = {
       {HERO.map(x => <div class="st"><strong><Num s={x} /></strong><span>{x.l}</span></div>)}
       <div class="st"><strong>99,9%</strong><span>uptime server sepanjang 2026</span></div>
     </div>
+    <Clients />
     <p class="st-more"><a href="/wrapped-2026/">Lihat Medicine Wrapped 2026 <Icon name="arrow" /></a></p>
   </div>
 </section>

@@ -174,7 +174,7 @@ button{font:inherit;color:inherit}
 .st:nth-child(3){background:linear-gradient(160deg,#ffe7da,#fff 70%)}
 .st:nth-child(4){background:linear-gradient(160deg,#ece6ff,#fff 70%)}
 .st strong{display:block;font-size:clamp(40px,4.4vw,56px);letter-spacing:-.04em;line-height:1;color:var(--ink)}
-.st span{color:var(--mute);font-weight:500}
+.st > span{color:var(--mute);font-weight:500}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* bento */
@@ -571,3 +571,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--em-d)}
 .cp.dv:nth-child(2) .cp-k{color:#2563a8}
 .cp.dv h3{font-size:21px;margin:8px 0 4px}.cp.dv p{color:var(--mute);font-size:15px}
 @media(max-width:700px){.cp-dev{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Klien ===== */
+.cli{margin-top:clamp(28px,4vw,44px);text-align:center}
+.cli-t{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.cli ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cli li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:14px 18px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);font-weight:700;font-size:16px;line-height:1.25;transition:transform .2s,border-color .2s}
+.cli li:hover{transform:translateY(-2px);border-color:var(--mint-d)}
+.cli li svg{width:40px;height:40px;padding:9px;border-radius:13px;background:var(--mint);color:var(--em-d)}
+.cli li:nth-child(3n+2) svg{background:#f1f5c4;color:#6b7000}
+.cli li:nth-child(3n+3) svg{background:var(--sky);color:#2563a8}
+.cli small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--em-d)}
+.cli li.more{grid-template-columns:minmax(0,1fr);justify-items:center;background:var(--bg2);border-style:dashed;box-shadow:none;color:var(--mute);font-weight:600}
+@media(max-width:900px){.cli ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cli ul{grid-template-columns:minmax(0,1fr)}}
