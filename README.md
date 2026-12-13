@@ -27,6 +27,10 @@ Tanpa `SITE_URL`, canonical dan sitemap sengaja tidak dibuat agar tidak menunjuk
 | Isi 35 modul (fitur, alur, integrasi, mockup) | `src/data/modules.ts` |
 | Teks beranda (FAQ, paket, integrasi) | `src/pages/index.astro` |
 | Tampilan | `src/styles/global.css` |
+| Angka Wrapped 2026 | `src/data/wrapped.ts` |
+| Status SATUSEHAT, BPJS, PACS, LIS | `src/data/compliance.ts` |
+| Daftar & logo rumah sakit pengguna | `src/data/clients.ts`, `public/klien/` |
+| Gambar preview share link (1200×630) | `src/pages/og/[slug].png.ts`, `src/lib/og.ts` |
 
 Halaman modul (`/modul/<slug>/`) dibangkitkan otomatis dari `src/data/modules.ts` oleh `src/pages/modul/[slug].astro`. Menambah modul cukup dengan menambah satu objek di data.
 
