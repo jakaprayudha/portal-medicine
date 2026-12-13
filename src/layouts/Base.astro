@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import WhatsApp from '../components/WhatsApp.astro';
+import { SITE } from '../data/site';
+import { CATS, catSlug } from '../data/modules';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Teks claude:search / ringkasan untuk mesin pencari internal. */
+  search?: string;
+  jsonld?: Record<string, unknown>;
+  /** Nama modul, bila halaman modul (dipakai WA & prefill demo). */
+  module?: string;
+  /** Item menu yang aktif. */
+  active?: string;
+  /** Halaman beranda memakai anchor lokal & scroll-spy. */
+  home?: boolean;
+  noindex?: boolean;
+}
+const { title, description, search, jsonld, module, active, home = false, noindex = false } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const NAV = [['fitur', 'Fitur'], ['modul', 'Modul'], ['alur', 'Alur pasien'], ['integrasi', 'Integrasi'], ['paket', 'Paket'], ['faq', 'FAQ']];
+const href = (id: string) => (home ? `#${id}` : id === 'modul' ? '/modul/' : `/#${id}`);
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  {search && <meta name="claude:search" content={search} />}
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#f5fbfa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content={SITE.locale} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
+</head>
+<body data-module={module}>
+  <header class={`nav${home ? '' : ' s'}`} id="nav">
+    <div>
+      <a class="logo" href={home ? '#top' : '/'} aria-label={`${SITE.name}, beranda`}><img src="/logo.png" width="150" height="32" alt={SITE.name} /><em>Enterprise</em></a>
+      <ul id="links">
+        {NAV.map(([id, label]) => <li><a href={href(id)} class={active === id ? 'on' : undefined}>{label}</a></li>)}
+      </ul>
+      <a class="btn b1" href={home ? '#demo' : '/#demo'} data-demo>Minta demo</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet">
+    {NAV.map(([id, label]) => <a href={href(id)}>{label}</a>)}
+    <a class="btn b1" href={home ? '#demo' : '/#demo'} data-demo>Minta demo</a>
+  </div>
+
+  <main><slot /></main>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="/"><img src="/logo.png" width="150" height="32" alt={SITE.name} loading="lazy" /><em>Enterprise</em></a>
+      <nav aria-label="Kategori modul">
+        {CATS.map(c => <a href={`/modul/#${catSlug(c)}`}>{c}</a>)}
+      </nav>
+      <span>© {new Date().getFullYear()} {SITE.name} · SIMRS</span>
+    </div>
+  </footer>
+  <button class="totop" id="totop" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+  <WhatsApp module={module} />
+
+  <script>
+    const nav = document.getElementById('nav')!, sheet = document.getElementById('sheet')!, bg = document.getElementById('burger')!, tt = document.getElementById('totop')!;
+    const closeSheet = () => { sheet.classList.remove('o'); bg.setAttribute('aria-expanded', 'false'); };
+    bg.addEventListener('click', () => { const o = sheet.classList.toggle('o'); bg.setAttribute('aria-expanded', String(o)); });
+    sheet.addEventListener('click', e => { if ((e.target as Element).closest('a')) closeSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+    const onScroll = () => { nav.classList.toggle('s', scrollY > 20 || !!document.body.dataset.module || location.pathname !== '/'); tt.classList.toggle('v', scrollY > 800); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    tt.addEventListener('click', () => scrollTo({ top: 0 }));
+    // catatan demo dari halaman modul
+    document.addEventListener('click', e => {
+      const name = document.body.dataset.module;
+      if (name && (e.target as Element).closest('[data-demo]')) { try { sessionStorage.setItem('demoNote', 'Tertarik modul ' + name + '.'); } catch {} }
+    });
+    // scroll-spy untuk menu beranda
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('#links a[href^="#"]')];
+    if (links.length) {
+      const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(a => { const s = document.querySelector(a.getAttribute('href')!); if (s) spy.observe(s); });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ModCard from '../../components/ModCard.astro';
+import { MODS, CATS, CAT_TINT, bySlug, type Mod } from '../../data/modules';
+import { SITE } from '../../data/site';
+
+export const getStaticPaths = (() => MODS.map((m, i) => ({
+  params: { slug: m.s },
+  props: { m, prev: MODS[(i - 1 + MODS.length) % MODS.length], next: MODS[(i + 1) % MODS.length] },
+}))) satisfies GetStaticPaths;
+
+interface Props { m: Mod; prev: Mod; next: Mod }
+const { m, prev, next } = Astro.props;
+
+const cut = (s: string, n: number) => {
+  if (s.length <= n) return s;
+  const head = s.slice(0, n), dot = head.lastIndexOf('. ');
+  return dot > n * 0.5 ? head.slice(0, dot + 1) : head.slice(0, head.lastIndexOf(' ')) + '…';
+};
+const title = `${m.n} · SIMRS ${SITE.name}`;
+const description = cut(`${m.t} ${m.d}`, 158);
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const tone = { g: '', y: ' y', p: ' p' } as const;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, description, inLanguage: 'id-ID', url: abs(`/modul/${m.s}/`),
+      about: { '@type': 'SoftwareApplication', name: `${SITE.name}: ${m.n}`, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Sistem Informasi Manajemen Rumah Sakit', operatingSystem: 'Web', featureList: m.f.map(f => f[0]) } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Beranda', '/'], ['Modul', '/modul/'], [m.n, `/modul/${m.s}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) },
+  ],
+};
+const related = m.r.map(s => bySlug[s]).filter(Boolean);
+const [tint, tc] = CAT_TINT[m.c] ?? ['#d9f4f2', '#0a7f79'];
+---
+<Base title={title} description={description} jsonld={jsonld} module={m.n} active="modul"
+  search={`Halaman detail modul ${m.n} dari SIMRS ${SITE.name}: fitur utama, alur kerja, pengguna, integrasi, modul terkait, mockup layar, dan tombol minta demo.`}>
+
+<section class="dh soft">
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><a href="/modul/">Modul</a><Icon name="arrow" /><span>{m.c}</span></nav>
+      <div class="dic" style={`--tint:${tint};--tc:${tc}`}><Icon name={m.i} /></div>
+      <h1>{m.n}</h1>
+      <p class="lead">{m.t}</p>
+      <div class="cta"><a class="btn b1" href="/#demo" data-demo>Minta demo modul ini <Icon name="arrow" w={2.4} /></a><a class="btn b2" href="#fitur">Lihat fitur</a></div>
+      <div class="sw">
+        <label for="pick">Pindah modul</label>
+        <select id="pick">
+          {CATS.map(c => <optgroup label={c}>{MODS.filter(x => x.c === c).map(x => <option value={x.s} selected={x.s === m.s}>{x.n}</option>)}</optgroup>)}
+        </select>
+      </div>
+    </div>
+    <div class="mock" role="img" aria-label={`Contoh tampilan modul ${m.n}`}>
+      <div class="app">
+        <div class="abar"><i></i><i></i><i></i><span>medicine.rs/{m.s}</span></div>
+        <div class="scr">
+          <div class="sh"><div><h4>{m.n}</h4><small>Hari ini</small></div><span class="tg">Live</span></div>
+          <div class="k">{m.k.map(([l, v]) => <div class="kc"><small>{l}</small><strong>{v}</strong></div>)}</div>
+          <div class="box rows">{m.x.map(([a, b, t]) => <div class="rw"><span>{a}</span><span class={`tg${tone[t]}`}>{b}</span></div>)}</div>
+          <p class="note">Contoh tampilan dengan data fiktif</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="sub" aria-label="Bagian halaman"><div class="wrap" id="subnav"><a href="#ringkasan">Ringkasan</a><a href="#fitur">Fitur</a><a href="#alur-kerja">Alur kerja</a><a href="#terkait">Modul terkait</a></div></nav>
+
+<section class="band" id="ringkasan">
+  <div class="wrap ov">
+    <div style="display:grid;gap:18px">
+      <span class="eyb">Ringkasan</span>
+      <h2>Apa yang dikerjakan modul {m.n}</h2>
+      <p class="big">{m.d}</p>
+    </div>
+    <div class="meta">
+      <div class="mbox"><h3>Dipakai oleh</h3><div class="tags">{m.u.map(u => <span><Icon name="user" />{u}</span>)}</div></div>
+      <div class="mbox"><h3>Integrasi</h3><div class="tags g">{(m.g.length ? m.g : ['Terhubung dengan modul lain di sistem']).map(g => <span>{g}</span>)}</div></div>
+      <div class="mbox"><h3>Kategori</h3><div class="tags"><span>{m.c}</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fitur" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Fitur utama</span><h2>Fitur {m.n}</h2></div>
+    <div class="fg">{m.f.map(([a, b], i) => <div class="fc"><i>{i + 1}</i><h3>{a}</h3><p>{b}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="band wf" id="alur-kerja">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Alur kerja</span><h2>Bagaimana modul ini berjalan</h2></div>
+    <ol class="wl">{m.w.map(s => <li><span>{s}</span></li>)}</ol>
+  </div>
+</section>
+
+<section class="band" id="terkait">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Modul terkait</span><h2>Bekerja bersama modul ini</h2></div>
+    <div class="rel">{related.map(r => <ModCard m={r} />)}</div>
+    <div class="pn">
+      <a href={`/modul/${prev.s}/`} rel="prev"><small><Icon name="back" w={2.4} />Sebelumnya</small><b>{prev.n}</b></a>
+      <a href={`/modul/${next.s}/`} rel="next"><small>Berikutnya<Icon name="arrow" w={2.4} /></small><b>{next.n}</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="band cband">
+  <div class="wrap">
+    <div class="cb">
+      <div><h2 style="font-size:clamp(26px,3vw,38px)">Lihat {m.n} berjalan</h2><p>Tim kami siapkan demo sesuai alur di rumah sakit Anda, lengkap dengan modul yang terhubung.</p></div>
+      <a class="btn b1" href="/#demo" data-demo>Minta demo <Icon name="arrow" w={2.4} /></a>
+    </div>
+  </div>
+</section>
+
+</Base>
+
+<script>
+  const pick = document.getElementById('pick') as HTMLSelectElement | null;
+  pick?.addEventListener('change', () => { location.href = `/modul/${pick.value}/`; });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#subnav a')];
+  const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(a => {
+    const s = document.querySelector(a.getAttribute('href')!);
+    if (s) spy.observe(s);
+    a.addEventListener('click', e => { e.preventDefault(); s?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  });
+</script>

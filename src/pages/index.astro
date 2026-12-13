@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Tour from '../components/home/Tour.astro';
+import ModuleExplorer from '../components/home/ModuleExplorer.astro';
+import Journey from '../components/home/Journey.astro';
+import DemoForm from '../components/home/DemoForm.astro';
+import { MODS } from '../data/modules';
+import { SITE } from '../data/site';
+
+const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','Fingerprint BPJS','SATUSEHAT','INA-CBG','iDRG','PACS','LIS','Tanda tangan elektronik'];
+const INT: [string, string, string, string, string][] = [
+  ['#17b3ac','VC','BPJS Kesehatan','VClaim & SEP','Cek peserta, SEP, rujukan, surat kontrol, dan SPRI dari pendaftaran.'],
+  ['#17b3ac','JKN','BPJS Kesehatan','Antrean Online & Mobile JKN','Antrean dan task ID terkirim otomatis, atur kuota & blokir jadwal.'],
+  ['#17b3ac','iC','BPJS Kesehatan','i-Care & Aplicares','Riwayat pelayanan JKN untuk dokter dan update ketersediaan bed.'],
+  ['#17b3ac','FP','BPJS Kesehatan','PCare & fingerprint','Validasi peserta dan sidik jari di loket maupun anjungan.'],
+  ['#0b6bcb','SS','Kemenkes','SATUSEHAT','Sinkron ID pasien & dokter, kirim data kunjungan ke platform nasional.'],
+  ['#0b6bcb','CBG','Kemenkes','INA-CBG & iDRG','Grouping dan berkas klaim sesuai ketentuan tarif terbaru.'],
+  ['#d6336c','PX','Alat medis','PACS radiologi','Order ke modality, gambar & hasil tampil di RME dan casemix.'],
+  ['#d6336c','LIS','Alat medis','LIS laboratorium','Bridging dua arah dengan sistem dan analyzer lab.'],
+  ['#334155','TTE','Keamanan','Tanda tangan elektronik','Dokumen klinis ditandatangani digital, status via webhook.'],
+  ['#334155','RT','Infrastruktur','Notifikasi realtime','Notifikasi instan antar unit dan cache untuk jam sibuk.'],
+];
+const PLANS: [string, string, string, string[], boolean][] = [
+  ['Klinik utama & RS kecil','Esensial','Inti pelayanan dan bridging BPJS untuk mulai cepat.',['Admisi, antrean, kiosk & fingerprint','Rawat jalan, IGD, rawat inap, RME','Farmasi, laboratorium, radiologi','Kasir, VClaim, Antrean Online, SATUSEHAT','Logistik, inventaris, HRD dasar'],false],
+  ['Rumah sakit tipe C & B','Profesional','Untuk RS dengan layanan khusus dan casemix.',['Semua di Esensial','Intensive, VK, kamar operasi, hemodialisa','Casemix INA-CBG & berkas klaim','Bridging LIS ke alat laboratorium','Akuntansi, keuangan, remunerasi'],true],
+  ['RS besar & jaringan','Enterprise','Integrasi penuh dan otomasi tingkat lanjut.',['Semua di Profesional','PACS radiologi & hasil via tautan','Tanda tangan elektronik dokumen','iDRG, notifikasi realtime, audit log','Kustomisasi alur & pendampingan khusus'],false],
+];
+const FAQ: [string, string][] = [
+  ['Apakah sudah bridging dengan BPJS Kesehatan?','Ya. Tersedia VClaim (SEP, rujukan, surat kontrol), Antrean Online dan Mobile JKN, i-Care, Aplicares, PCare, serta verifikasi fingerprint di loket dan anjungan.'],
+  ['Apakah terhubung dengan SATUSEHAT?','Ya. Sistem menyinkronkan ID pasien dan dokter, lalu mengirim data kunjungan ke platform SATUSEHAT Kemenkes.'],
+  ['Bisakah saya memilih modul yang dibutuhkan saja?','Bisa. Sistem bersifat modular. Mulai dari modul inti, lalu tambahkan modul lain seperti casemix, PACS, atau akuntansi kapan saja tanpa migrasi ulang.'],
+  ['Dipasang di server sendiri atau cloud?','Aplikasi berbasis web, sehingga bisa dipasang di server lokal rumah sakit maupun di cloud, lalu diakses lewat browser dari setiap unit.'],
+  ['Bagaimana dengan data dari sistem lama?','Data pasien, master tarif, obat, dan dokter dapat dimigrasikan. Tim kami membantu pemetaan data sebelum go-live.'],
+  ['Berapa lama proses implementasi?','Tergantung jumlah modul dan unit yang diaktifkan. Jadwal disusun bersama tim rumah sakit, termasuk pelatihan petugas per unit.'],
+];
+const bedsMini = Array.from({ length: 48 }, (_, i) => ((i * 37 + 11) % 17 < 5 ? 'f' : (i * 37 + 11) % 17 === 9 ? 'c' : ''));
+
+const title = `${SITE.name} · SIMRS lengkap terintegrasi BPJS & SATUSEHAT`;
+const description = 'SIMRS lengkap: RME, antrean online, bridging BPJS VClaim, SATUSEHAT, PACS, LIS, casemix INA-CBG & iDRG, farmasi hingga akuntansi dalam satu sistem.';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: SITE.name, ...(Astro.site ? { url: Astro.site.href } : {}) },
+    { '@type': 'SoftwareApplication', name: SITE.name, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Sistem Informasi Manajemen Rumah Sakit', operatingSystem: 'Web', description, featureList: MODS.map(m => m.n) },
+    { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} home
+  search="Landing page produk SIMRS Medicine Enterprise untuk rumah sakit: product tour interaktif, penjelajah modul, bento fitur, integrasi BPJS, SATUSEHAT dan PACS, alur pasien, paket, FAQ, dan formulir demo via WhatsApp. Gaya SaaS gelap-hijau.">
+
+<section class="band hero soft" id="top">
+  <div class="wrap">
+    <div class="top">
+      <span class="pill fade"><b>Baru</b> Obat kronis, PACS &amp; tanda tangan elektronik</span>
+      <h1 class="fade d1"><span>Rumah sakit berjalan lebih cepat</span> dalam satu sistem</h1>
+      <p class="lead fade d2">SIMRS lengkap dari anjungan sampai klaim BPJS. Rekam medis elektronik, penunjang, farmasi, kasir, dan akuntansi saling terhubung, sudah bridging BPJS, SATUSEHAT, dan PACS.</p>
+      <div class="cta fade d3">
+        <a class="btn b1" href="#demo">Jadwalkan demo gratis <Icon name="arrow" w={2.4} /></a>
+        <a class="btn b2" href="#fitur">Lihat fitur</a>
+      </div>
+      <div class="trust fade d4">
+        {['Bridging VClaim & Antrean JKN','Terhubung SATUSEHAT','Modular, pilih sesuai kebutuhan'].map(t => <span><Icon name="check" w={2.6} />{t}</span>)}
+      </div>
+    </div>
+    <Tour />
+  </div>
+</section>
+
+<section class="mq" aria-label="Integrasi yang didukung">
+  <p>Terhubung dengan sistem nasional dan alat medis</p>
+  <div class="mqw"><div class="mqt">
+    {[...MQ, ...MQ].map((m, i) => <span aria-hidden={i >= MQ.length ? 'true' : undefined}>{m}</span>)}
+  </div></div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap stats">
+    <div class="st"><strong>{MODS.length}</strong><span>modul siap pakai</span></div>
+    <div class="st"><strong>{INT.length}</strong><span>integrasi nasional &amp; alat medis</span></div>
+    <div class="st"><strong>7</strong><span>tahap alur pasien terhubung</span></div>
+    <div class="st"><strong>1</strong><span>basis data untuk semua unit</span></div>
+  </div>
+</section>
+
+<section class="band" id="fitur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyb">Fitur unggulan</span>
+      <h2>Kerja manual berkurang, pelayanan lebih cepat</h2>
+      <p class="lead">Dibangun dari kebutuhan nyata di rumah sakit: alur yang dulu butuh kertas, telepon antar unit, dan input ulang kini selesai di satu layar.</p>
+    </div>
+    <div class="bento">
+      <article class="bc w4 dk">
+        <span class="badge">Farmasi · Kasir · Klaim</span>
+        <h3 style="font-size:clamp(22px,2.4vw,28px)">Obat kronis dari ruang dokter sampai rekap tagihan BPJS</h3>
+        <p>Stok, billing, dan audit tersimpan dalam satu transaksi. Tidak ada data yang setengah jadi, dan pembayaran ganda otomatis ditolak.</p>
+        <div class="vis kr">
+          <div><b>1</b>Dokter menandai kunjungan kronis<small>RME</small></div>
+          <div><b>2</b>Farmasi atur 1 sampai 3 periode, tiket KR terbit<small>Farmasi</small></div>
+          <div><b>3</b>Kasir terima bayar, export Excel rekap<small>Kasir</small></div>
+        </div>
+      </article>
+      <a class="bc w2" href="/modul/radiologi/" style="text-decoration:none;color:inherit">
+        <span class="badge">Radiologi</span>
+        <h3>Hasil PACS langsung di RME</h3>
+        <p>Gambar dan ekspertise kembali otomatis, bisa dicetak PDF atau dibagikan lewat tautan.</p>
+        <svg class="vis xray" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" rx="16" fill="#10393a"/><g fill="none" stroke="#7ef0bf" stroke-linecap="round" opacity=".85"><path d="M150 20v112" stroke-width="5"/><path d="M146 40c-30-4-58 4-74 18M146 56c-30-4-60 6-76 22M146 72c-30-2-58 8-72 26M146 88c-26 0-50 10-62 26" stroke-width="3"/><path d="M154 40c30-4 58 4 74 18M154 56c30-4 60 6 76 22M154 72c30-2 58 8 72 26M154 88c26 0 50 10 62 26" stroke-width="3"/></g><rect x="206" y="14" width="80" height="24" rx="12" fill="#17b3ac"/><text x="246" y="30" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">Ekspertise ✓</text></svg>
+      </a>
+      <a class="bc w2" href="/modul/anjungan/" style="text-decoration:none;color:inherit">
+        <span class="badge">Front office</span>
+        <h3>Antrean dan anjungan mandiri</h3>
+        <p>Daftar di kiosk, verifikasi sidik jari BPJS, langsung dapat nomor dan SEP.</p>
+        <div class="vis q">
+          <div class="qn"><small>Dipanggil</small><strong>A-017</strong><small>Poli Dalam</small></div>
+          <div class="ql"><span>Berikutnya <b>A-018</b></span><span>Menunggu <b>12</b></span></div>
+        </div>
+      </a>
+      <a class="bc w2" href="/modul/rme/" style="text-decoration:none;color:inherit">
+        <span class="badge">Rekam medis</span>
+        <h3>Tanda tangan elektronik</h3>
+        <p>Dokumen IGD dan casemix ditandatangani digital dengan status penanda tangan.</p>
+        <svg class="vis sig" viewBox="0 0 300 110" aria-hidden="true"><rect x="1" y="1" width="298" height="108" rx="16" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="6 6"/><path d="M30 74c18-40 30-42 34-20s-6 30 4 8 18-30 22-6 10 14 22-6 14 4 22 2 20-22 30-8" fill="none" stroke="#17b3ac" stroke-width="3.5" stroke-linecap="round"/><circle cx="246" cy="55" r="22" fill="#17b3ac"/><path d="M236 55l7 7 13-14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="bc w2" href="/modul/laboratorium/" style="text-decoration:none;color:inherit">
+        <span class="badge">Penunjang</span>
+        <h3>Bridging laboratorium (LIS)</h3>
+        <p>Order dari poli dan rawat inap masuk ke analyzer, hasil kembali tanpa input ulang.</p>
+        <div class="vis flowmini"><span>Poli</span><i></i><span>LIS</span><i></i><span>RME</span></div>
+      </a>
+      <a class="bc w3" href="/modul/casemix/" style="text-decoration:none;color:inherit">
+        <span class="badge">Casemix</span>
+        <h3>Berkas klaim lengkap sebelum diunggah</h3>
+        <p>Resume, asesmen, hasil lab, dan radiologi terkumpul per kunjungan, lalu dikelompokkan dengan INA-CBG maupun iDRG.</p>
+        <div class="vis prog">
+          <div><span>Resume medis <b>Lengkap</b></span><div class="bar2"><i style="width:100%"></i></div></div>
+          <div><span>Hasil penunjang <b>Lengkap</b></span><div class="bar2"><i style="width:100%"></i></div></div>
+          <div><span>Tanda tangan DPJP <b>Menunggu</b></span><div class="bar2"><i style="width:60%"></i></div></div>
+        </div>
+      </a>
+      <a class="bc w3 tint" href="/modul/rawat-inap/" style="text-decoration:none;color:inherit">
+        <span class="badge">Rawat inap</span>
+        <h3>Tempat tidur dan nurse station realtime</h3>
+        <p>Display ketersediaan bed, jadwal dokter dan operasi. Perawat memesan obat, logistik, dan laundry langsung dari ruangan.</p>
+        <div class="vis beds" aria-hidden="true">{bedsMini.map(c => <i class={c || undefined}></i>)}</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="modul" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyb">Modul</span>
+      <h2>Satu platform untuk setiap unit</h2>
+      <p class="lead">Aktifkan yang Anda butuhkan sekarang, tambah modul saat rumah sakit berkembang. Semua memakai data pasien dan master yang sama.</p>
+    </div>
+    <ModuleExplorer />
+  </div>
+</section>
+
+<section class="band jr" id="alur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyb">Alur pasien</span>
+      <h2>Dari anjungan sampai klaim, tanpa putus</h2>
+      <p class="lead">Klik setiap tahap untuk melihat apa yang terjadi otomatis di belakang layar.</p>
+    </div>
+    <Journey />
+  </div>
+</section>
+
+<section class="band" id="integrasi">
+  <div class="wrap">
+    <div class="head c">
+      <span class="eyb">Integrasi</span>
+      <h2>Bridging berjalan, petugas tetap fokus melayani</h2>
+      <p class="lead">Tidak perlu membuka banyak aplikasi atau mengetik data yang sama dua kali.</p>
+    </div>
+    <div class="ints">
+      {INT.map(([c, a, g, t, d]) => <div class="in"><div class="lo" style={`--c:${c}`}>{a}</div><small>{g}</small><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paket" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head c">
+      <span class="eyb">Paket</span>
+      <h2>Mulai dari ukuran fasilitas Anda</h2>
+      <p class="lead">Setiap paket bisa ditambah modul kapan saja. Implementasi, migrasi data, dan pelatihan petugas termasuk pendampingan.</p>
+    </div>
+    <div class="plans">
+      {PLANS.map(([s, t, d, l, hot]) => (
+        <div class={`pl${hot ? ' hot' : ''}`}>
+          {hot && <span class="rib">Paling populer</span>}
+          <small>{s}</small>
+          <h3 style="font-size:28px">{t}</h3>
+          <p>{d}</p>
+          <ul>{l.map(x => <li><Icon name="check" w={2.6} />{x}</li>)}</ul>
+          <a class={`btn ${hot ? 'b1' : 'b3'}`} href="#demo" data-plan={t}>Konsultasikan paket {t}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head">
+      <span class="eyb">FAQ</span>
+      <h2>Pertanyaan yang sering diajukan</h2>
+      <p class="lead">Belum terjawab? <a href="#demo" style="color:var(--em);font-weight:700">Hubungi tim kami</a>.</p>
+    </div>
+    <div>
+      {FAQ.map(([q, a], i) => <details open={i === 0}><summary>{q}<i><Icon name="plus" w={2.4} /></i></summary><p>{a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="band ct" id="demo">
+  <div class="wrap">
+    <div class="ctc">
+      <div>
+        <span class="eyb">Demo gratis</span>
+        <h2 style="margin-top:12px">Lihat langsung dengan alur rumah sakit Anda</h2>
+        <p class="lead">Ceritakan kebutuhan Anda, tim kami menyiapkan demo sesuai alur layanan di fasilitas Anda.</p>
+        <ul class="chk">
+          {['Demo pada skenario yang Anda pilih','Migrasi data pasien dan master','Pelatihan petugas per unit sampai go-live'].map(t => <li><Icon name="check" w={3} />{t}</li>)}
+        </ul>
+      </div>
+      <DemoForm />
+    </div>
+  </div>
+</section>
+
+</Base>

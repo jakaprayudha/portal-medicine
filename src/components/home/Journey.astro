@@ -1,0 +1,55 @@
+---
+import Icon from '../Icon.astro';
+const J: [string, string, string, string, string[]][] = [
+  ['scan','Anjungan','Pasien mendaftar sendiri','Pasien lama cukup memasukkan nomor RM atau kartu BPJS di kiosk, lalu verifikasi sidik jari.',['Fingerprint BPJS tervalidasi','Pilih poli & dokter sesuai jadwal','Tiket antrean tercetak otomatis']],
+  ['user','Admisi','Jaminan terverifikasi otomatis','Petugas admisi mengecek kepesertaan dan rujukan, SEP terbit tanpa membuka aplikasi lain.',['Cek peserta VClaim','SEP & rujukan dalam satu klik','Antrean dikirim ke Mobile JKN']],
+  ['steth','Poli / IGD','Dokter fokus memeriksa','Asesmen, diagnosis, resep, dan order penunjang diisi di RME. Riwayat i-Care ikut tampil.',['RME per spesialisasi','e-Resep langsung ke farmasi','Order lab & radiologi elektronik']],
+  ['flask','Penunjang','Hasil kembali tanpa input ulang','Order masuk ke LIS dan PACS. Hasil dan gambar kembali ke RME begitu divalidasi.',['Bridging analyzer laboratorium','Gambar & ekspertise PACS','Hasil bisa dibagikan via tautan']],
+  ['pill','Farmasi','Resep siap, stok akurat','Farmasi menerima resep elektronik, stok terpotong otomatis saat disetujui.',['Antrean & display farmasi','Multi-depo & cek stok','Obat kronis per periode']],
+  ['wallet','Kasir','Satu tagihan untuk semua unit','Tindakan, obat, dan penunjang terkumpul otomatis di billing pasien.',['Billing otomatis','Multi metode pembayaran','Kuitansi & rekap harian']],
+  ['doc','Casemix','Klaim lengkap, siap diunggah','Berkas klaim terkompilasi per kunjungan, ditandatangani elektronik, lalu di-grouping.',['Kompilasi berkas otomatis','INA-CBG & iDRG','Data terkirim ke SATUSEHAT']],
+];
+---
+<div class="steps" role="tablist" aria-label="Tahap alur pasien" id="steps">
+  {J.map((j, i) => (
+    <button role="tab" id={`js${i}`} aria-controls={`jp${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+      <i><Icon name={j[0]} /></i>{j[1]}
+    </button>
+  ))}
+</div>
+{J.map((j, i) => (
+  <div class="jp" role="tabpanel" id={`jp${i}`} aria-labelledby={`js${i}`} hidden={i !== 0}>
+    <div>
+      <span class="badge">Tahap {i + 1} dari {J.length}</span>
+      <h3 style="margin-top:14px">{j[2]}</h3>
+      <p>{j[3]}</p>
+      <div class="jn">
+        <button data-d="-1" disabled={i === 0}>Sebelumnya</button>
+        <button data-d="1" disabled={i === J.length - 1}>Berikutnya</button>
+      </div>
+    </div>
+    <ul>{j[4].map(x => <li><Icon name="check" w={2.6} />{x}</li>)}</ul>
+  </div>
+))}
+<script>
+  const steps = document.getElementById('steps')!;
+  const tabs = [...steps.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.jp[role=tabpanel]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  const show = (i: number, user = false) => {
+    cur = i;
+    tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    panels.forEach((p, j) => { p.hidden = j !== i; });
+    if (user) steps.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  tabs.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+  steps.addEventListener('keydown', e => {
+    const i = e.key === 'ArrowRight' ? Math.min(cur + 1, tabs.length - 1) : e.key === 'ArrowLeft' ? Math.max(cur - 1, 0) : -1;
+    if (i >= 0) { e.preventDefault(); show(i, true); tabs[i].focus(); }
+  });
+  panels.forEach(p => p.addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-d]');
+    if (b) show(cur + Number(b.dataset.d), true);
+  }));
+</script>

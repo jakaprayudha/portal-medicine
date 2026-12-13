@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { CAT_TINT, type Mod } from '../data/modules';
+interface Props { m: Mod; search?: string }
+const { m, search } = Astro.props;
+const [tint, tc] = CAT_TINT[m.c] ?? ['#d9f4f2', '#0a7f79'];
+---
+<a class="mod" href={`/modul/${m.s}/`} data-cat={m.c} data-q={search} style={`--tint:${tint};--tc:${tc}`}>
+  <div class="mi"><Icon name={m.i} /></div>
+  <small>{m.c}</small>
+  <h3>{m.n}</h3>
+  <p>{m.t}</p>
+  <span class="more">Lihat detail <Icon name="arrow" w={2.4} /></span>
+</a>

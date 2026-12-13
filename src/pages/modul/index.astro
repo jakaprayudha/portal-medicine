@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ModCard from '../../components/ModCard.astro';
+import { MODS, CATS, catSlug } from '../../data/modules';
+import { SITE } from '../../data/site';
+
+const title = `Semua modul SIMRS · ${SITE.name}`;
+const description = `${MODS.length} modul SIMRS ${SITE.name}: pelayanan klinis, penunjang, front office, keuangan & klaim, serta manajemen rumah sakit dalam satu sistem.`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: title, description, inLanguage: 'id-ID', url: abs('/modul/'),
+      mainEntity: { '@type': 'ItemList', itemListElement: MODS.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.n, url: abs(`/modul/${m.s}/`) })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Beranda', '/'], ['Modul', '/modul/']].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} active="modul"
+  search={`Daftar semua modul SIMRS ${SITE.name}, dikelompokkan per kategori. Setiap kartu menuju halaman detail modul.`}>
+<section class="dh soft">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><span>Modul</span></nav>
+      <h1>Semua modul SIMRS</h1>
+      <p class="lead">{MODS.length} modul yang saling terhubung, dari anjungan sampai laporan keuangan. Pilih modul untuk melihat fitur, alur kerja, dan integrasinya.</p>
+      <nav class="sw" aria-label="Kategori">
+        {CATS.map(c => <a class="btn b2" style="min-height:44px;padding:0 18px;font-size:15px" href={`#${catSlug(c)}`}>{c}</a>)}
+      </nav>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {CATS.map(c => (
+      <>
+        <h2 id={catSlug(c)} style="font-size:clamp(24px,2.6vw,32px);margin:0 0 20px">{c}</h2>
+        <div class="mods" style="margin-bottom:56px">{MODS.filter(x => x.c === c).map(m => <ModCard m={m} />)}</div>
+      </>
+    ))}
+  </div>
+</section>
+</Base>

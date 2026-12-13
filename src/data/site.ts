@@ -1,0 +1,20 @@
+/* Konfigurasi situs: ubah di sini. */
+export const SITE = {
+  name: 'Medicine Enterprise',
+  short: 'Medicine',
+  /** Nomor WhatsApp tujuan (format 08… atau 628…). Dipakai tombol melayang & formulir demo. */
+  whatsapp: '',
+  waGreeting: 'Halo tim Medicine Enterprise, saya ingin bertanya tentang SIMRS.',
+  locale: 'id_ID',
+};
+
+/** Nomor WA ke format internasional tanpa tanda, atau '' bila belum valid. */
+export function waNumber(n = SITE.whatsapp): string {
+  let d = String(n).replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  return d.length >= 10 ? d : '';
+}
+export const waLink = (text: string) => {
+  const n = waNumber();
+  return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : '';
+};

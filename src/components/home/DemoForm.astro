@@ -1,0 +1,73 @@
+---
+import Icon from '../Icon.astro';
+import { SITE, waNumber } from '../../data/site';
+const NEEDS = ['Bridging BPJS','RME','Antrean & kiosk','Casemix','PACS','LIS','Farmasi','Akuntansi'];
+const to = waNumber();
+---
+<form id="f" novalidate data-wa={to} data-brand={SITE.name}>
+  <h3>Minta demo</h3>
+  <div class="r2">
+    <div class="fl"><input id="nama" name="nama" placeholder=" " autocomplete="name" required /><label for="nama">Nama lengkap</label></div>
+    <div class="fl"><input id="hp" name="hp" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required /><label for="hp">Nomor WhatsApp</label></div>
+  </div>
+  <div class="r2">
+    <div class="fl"><input id="rs" name="rs" placeholder=" " required /><label for="rs">Nama fasilitas</label></div>
+    <div class="fl">
+      <select id="tipe" name="tipe">
+        <option>Klinik utama</option><option>RS tipe D</option><option selected>RS tipe C</option><option>RS tipe B</option><option>RS tipe A</option>
+      </select>
+      <label for="tipe">Jenis fasilitas</label>
+    </div>
+  </div>
+  <div class="fh" id="nh">Kebutuhan utama</div>
+  <div class="chips" role="group" aria-labelledby="nh">
+    {NEEDS.map((n, i) => <label><input type="checkbox" name="need" value={n} id={`n${i}`} /><span>{n}</span></label>)}
+  </div>
+  <div class="fl"><textarea id="pesan" name="pesan" placeholder=" "></textarea><label for="pesan">Catatan tambahan (opsional)</label></div>
+  <button class="btn b1" type="submit">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    Kirim via WhatsApp
+  </button>
+  <p class="note" style="margin:-4px 0 0;color:#6b7b73;font-size:13.5px">Pesan akan terbuka di WhatsApp, tinggal tekan Kirim.</p>
+  <p id="msg" role="status"></p>
+</form>
+<script>
+  const f = document.getElementById('f') as HTMLFormElement, msg = document.getElementById('msg')!;
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  try { const pre = sessionStorage.getItem('demoNote'); if (pre) { $('pesan').value = pre; sessionStorage.removeItem('demoNote'); } } catch {}
+  document.addEventListener('click', e => {
+    const a = (e.target as Element).closest<HTMLElement>('[data-plan]');
+    if (a) $('pesan').value = 'Tertarik paket ' + a.dataset.plan + '.';
+  });
+  f.addEventListener('input', e => (e.target as Element).closest('.fl')?.classList.remove('err'));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = (t: string, el?: HTMLElement) => { msg.className = 'bad'; msg.textContent = t; el?.focus(); };
+    const miss = [...f.querySelectorAll<HTMLInputElement>('[required]')].filter(x => !x.value.trim());
+    miss.forEach(x => x.closest('.fl')!.classList.add('err'));
+    if (miss.length) return bad('Lengkapi nama, nomor WhatsApp, dan nama fasilitas.', miss[0]);
+    const hp = $('hp').value.replace(/\D/g, '');
+    if (hp.length < 9 || hp.length > 15) { $('hp').closest('.fl')!.classList.add('err'); return bad('Nomor WhatsApp tidak valid. Contoh: 0812 3456 7890.', $('hp')); }
+    const to = f.dataset.wa;
+    if (!to) return bad('Nomor WhatsApp tujuan belum diatur di src/data/site.ts.');
+    const v = (id: string) => $(id).value.trim();
+    const needs = [...f.querySelectorAll<HTMLInputElement>('[name=need]:checked')].map(x => x.value);
+    const text = [
+      `Halo tim ${f.dataset.brand}, saya ingin minta demo SIMRS.`, '',
+      'Nama: ' + v('nama'),
+      'Fasilitas: ' + v('rs') + ' (' + v('tipe') + ')',
+      'WhatsApp: ' + v('hp'),
+      'Kebutuhan: ' + (needs.join(', ') || '-'),
+      v('pesan') ? 'Catatan: ' + v('pesan') : '',
+    ].filter((l, i) => l || i === 1).join('\n');
+    const url = `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
+    let w: Window | null = null;
+    try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch {}
+    msg.className = 'ok';
+    msg.textContent = w ? 'WhatsApp sudah dibuka dengan pesan siap kirim. Tekan Kirim di WhatsApp untuk menyelesaikan. ' : 'Klik tautan ini untuk membuka WhatsApp dengan pesan siap kirim: ';
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = w ? 'Buka lagi' : 'Buka WhatsApp';
+    a.style.cssText = 'font-weight:700;color:#007a4d';
+    msg.append(a);
+  });
+</script>

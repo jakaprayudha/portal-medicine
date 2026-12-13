@@ -1,0 +1,125 @@
+---
+import Icon from '../Icon.astro';
+const SIDE: [string, string][] = [['grid','Dashboard'],['user','Admisi'],['card','Antrean'],['doc','Rekam medis'],['flask','Laboratorium'],['pill','Farmasi'],['wallet','Kasir'],['chart','Casemix'],['bed','Rawat inap']];
+const TABS = [
+  { id: 'rme', l: 'Rekam medis', ic: 'doc', side: 'Rekam medis', url: 'medicine.rs/rme/pasien/00-21-874' },
+  { id: 'antrean', l: 'Antrean', ic: 'card', side: 'Antrean', url: 'medicine.rs/antrian/poli' },
+  { id: 'casemix', l: 'Casemix', ic: 'chart', side: 'Casemix', url: 'medicine.rs/casemix/klaim' },
+  { id: 'bed', l: 'Tempat tidur', ic: 'bed', side: 'Rawat inap', url: 'medicine.rs/display/tempat-tidur' },
+];
+const beds = (n: number, f: number, c: number) => Array.from({ length: n }, (_, i) => {
+  if (i % 5 === 1 && f > 0) { f--; return 'f'; }
+  if (i % 7 === 3 && c > 0) { c--; return 'c'; }
+  if (i < n * 0.55 && f > 0) { f--; return 'f'; }
+  return '';
+});
+const kpi = (a: [string, string][]) => a;
+---
+<div class="tour fade d4" id="tour">
+  <div class="ttabs" role="tablist" aria-label="Tur produk">
+    {TABS.map((t, i) => (
+      <button role="tab" id={`tt${i}`} aria-controls={`ts${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <Icon name={t.ic} /><span>{t.l}</span><i></i>
+      </button>
+    ))}
+  </div>
+  <div class="frame">
+    <div class="float f1" aria-hidden="true"><div class="ic"><Icon name="check" w={2.4} /></div><div><b>SEP berhasil terbit</b><small>VClaim · baru saja</small></div></div>
+    <div class="float f2" aria-hidden="true"><div class="ic"><Icon name="flask" w={2.2} /></div><div><b>Hasil lab masuk</b><small>LIS · HbA1c 7,8%</small></div></div>
+    <div class="app">
+      <div class="abar"><i></i><i></i><i></i><span id="turl">{TABS[0].url}</span></div>
+      <div class="shell">
+        <nav class="side" aria-label="Menu aplikasi contoh">
+          <div class="u"><div></div><b>RS Contoh</b></div>
+          {SIDE.map(([k, l]) => <span class="a" data-side={l}><Icon name={k} />{l}</span>)}
+        </nav>
+        <div>
+          <div class="scr" role="tabpanel" id="ts0" aria-labelledby="tt0">
+            <div class="sh"><div style="display:flex;gap:10px;align-items:center"><div class="av">SR</div><div><h4>Siti Rahmawati, 54 th</h4><small>RM 00-21-874 · Poli Penyakit Dalam · BPJS</small></div></div><span class="tg p">Pasien kronis</span></div>
+            <div class="k">{kpi([['Tensi','142/88'],['Gula darah','186'],['Nadi','84'],['BMI','27,4']]).map(([l, v]) => <div class="kc"><small>{l}</small><strong>{v}</strong></div>)}</div>
+            <div class="two">
+              <div class="box soap">
+                <div><em>S</em><span>Kontrol rutin, kesemutan pada kaki.</span></div>
+                <div><em>O</em><span>GDS 186 mg/dL, HbA1c menunggu lab.</span></div>
+                <div><em>A</em><span>E11.9 Diabetes melitus tipe 2</span></div>
+                <div><em>P</em><span>Metformin 500 mg 2×1, obat kronis periode 1 dari 3.</span></div>
+              </div>
+              <div class="box rows"><b>Bridging</b>
+                <div class="rw"><span>SEP VClaim</span><span class="tg">Terbit</span></div>
+                <div class="rw"><span>SATUSEHAT</span><span class="tg">Terkirim</span></div>
+                <div class="rw"><span>Order lab LIS</span><span class="tg y">Diproses</span></div>
+                <div class="rw"><span>Antrean JKN</span><span class="tg">Task 5</span></div>
+              </div>
+            </div>
+            <p class="note">Contoh tampilan dengan data fiktif</p>
+          </div>
+          <div class="scr" role="tabpanel" id="ts1" aria-labelledby="tt1" hidden>
+            <div class="sh"><div><h4>Antrean poli hari ini</h4><small>Sinkron dengan Mobile JKN</small></div><span class="tg">Live</span></div>
+            <div class="two">
+              <div class="call"><small>Sedang dipanggil</small><strong>A-017</strong><small>Poli Penyakit Dalam · Ruang 3</small></div>
+              <div class="box rows">
+                <div class="rw"><span>A-018 · Budi S.</span><span class="tg y">Menunggu</span></div>
+                <div class="rw"><span>A-019 · Rina A.</span><span class="tg y">Menunggu</span></div>
+                <div class="rw"><span>A-020 · Joko P.</span><span class="tg">Check-in JKN</span></div>
+                <div class="rw"><span>A-021 · Dewi L.</span><span class="tg">Kiosk</span></div>
+              </div>
+            </div>
+            <div class="k">{kpi([['Total antrean','148'],['Dari Mobile JKN','61'],['Rata-rata tunggu','18 mnt'],['Poli aktif','14']]).map(([l, v]) => <div class="kc"><small>{l}</small><strong>{v}</strong></div>)}</div>
+            <p class="note">Contoh tampilan dengan data fiktif</p>
+          </div>
+          <div class="scr" role="tabpanel" id="ts2" aria-labelledby="tt2" hidden>
+            <div class="sh"><div><h4>Kelengkapan berkas klaim</h4><small>Rawat jalan &amp; rawat inap BPJS</small></div><span class="tg">INA-CBG · iDRG</span></div>
+            <div class="k">{kpi([['Berkas siap','412'],['Butuh TTE','23'],['Pending','9'],['Grouping','98%']]).map(([l, v]) => <div class="kc"><small>{l}</small><strong>{v}</strong></div>)}</div>
+            <div class="box rows">
+              {[['Resume medis',100],['Hasil lab & radiologi (PACS)',94],['Tanda tangan elektronik',78],['SEP & rujukan',100]].map(([l, w]) => (
+                <div class="rw"><span>{l}</span><span style="flex:1;max-width:55%" class="bar2"><i style={`width:${w}%`}></i></span></div>
+              ))}
+            </div>
+            <p class="note">Contoh tampilan dengan data fiktif</p>
+          </div>
+          <div class="scr" role="tabpanel" id="ts3" aria-labelledby="tt3" hidden>
+            <div class="sh"><div><h4>Ketersediaan tempat tidur</h4><small>Terkirim ke Aplicares</small></div><span class="tg">Realtime</span></div>
+            <div class="k">{kpi([['Tersedia','38'],['Terisi','81'],['Dibersihkan','5'],['Okupansi','65%']]).map(([l, v]) => <div class="kc"><small>{l}</small><strong>{v}</strong></div>)}</div>
+            <div class="box rows">
+              <b>Kelas 1 · Mawar</b><div class="beds">{beds(24, 12, 2).map(c => <i class={c || undefined}></i>)}</div>
+              <b style="margin-top:6px">Kelas 3 · Melati</b><div class="beds">{beds(36, 22, 3).map(c => <i class={c || undefined}></i>)}</div>
+              <div class="lg"><span style="--c:#17b3ac">Tersedia</span><span style="--c:#ff8fab">Terisi</span><span style="--c:#ffd36b">Dibersihkan</span></div>
+            </div>
+            <p class="note">Contoh tampilan dengan data fiktif</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script define:vars={{ TABS }}>
+{
+  const tour = document.getElementById('tour');
+  const tabs = [...tour.querySelectorAll('[role=tab]')];
+  const panels = [...tour.querySelectorAll('[role=tabpanel]')];
+  const side = [...tour.querySelectorAll('[data-side]')];
+  const url = document.getElementById('turl');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null;
+  const show = i => {
+    cur = i;
+    tabs.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1;
+      const bar = b.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    });
+    panels.forEach((p, j) => { p.hidden = j !== i; });
+    side.forEach(s => s.classList.toggle('on', s.dataset.side === TABS[i].side));
+    url.textContent = TABS[i].url;
+  };
+  const play = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => show((cur + 1) % tabs.length), 6000); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => { show(i); play(); }));
+  tour.querySelector('[role=tablist]').addEventListener('keydown', e => {
+    const n = tabs.length, i = e.key === 'ArrowRight' ? (cur + 1) % n : e.key === 'ArrowLeft' ? (cur - 1 + n) % n : -1;
+    if (i >= 0) { e.preventDefault(); show(i); tabs[i].focus(); play(); }
+  });
+  tour.addEventListener('mouseenter', () => { clearInterval(timer); tour.classList.add('p'); });
+  tour.addEventListener('mouseleave', () => { tour.classList.remove('p'); play(); });
+  tour.addEventListener('focusin', () => { clearInterval(timer); tour.classList.add('p'); });
+  show(0); play();
+}
+</script>

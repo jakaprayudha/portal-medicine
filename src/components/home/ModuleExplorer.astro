@@ -1,0 +1,57 @@
+---
+import { MODS, CATS } from '../../data/modules';
+import ModCard from '../ModCard.astro';
+const K = ['Semua', ...CATS];
+---
+<div class="mbar">
+  <div class="seg" role="tablist" aria-label="Kategori modul" id="seg">
+    {K.map((k, i) => (
+      <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-controls="mods" data-cat={i ? k : ''}>
+        {k}{i > 0 && <span style="opacity:.55"> {MODS.filter(m => m.c === k).length}</span>}
+      </button>
+    ))}
+  </div>
+  <div class="srch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cari modul, misal farmasi" aria-label="Cari modul" />
+  </div>
+</div>
+<div class="mods" id="mods">
+  {MODS.map(m => <ModCard m={m} search={[m.n, m.t, m.c, ...m.f.map(f => f[0])].join(' ').toLowerCase()} />)}
+  <div class="empty" id="empty" hidden>Tidak ada modul yang cocok. Coba kata lain, atau tanyakan ke tim kami.</div>
+</div>
+<p style="margin-top:28px;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+  <button class="btn b2" id="more" type="button" hidden>Tampilkan semua {MODS.length} modul</button>
+  <a class="btn b3" href="/modul/">Buka halaman modul</a>
+</p>
+<script>
+  const seg = document.getElementById('seg')!, q = document.getElementById('q') as HTMLInputElement, empty = document.getElementById('empty')!;
+  const tabs = [...seg.querySelectorAll<HTMLButtonElement>('button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#mods .mod')];
+  const more = document.getElementById('more')!;
+  const LIMIT = 8;
+  let cat = 0, expanded = false;
+  // Pratinjau awal: ambil bergiliran dari tiap kategori agar beragam
+  const groups = new Map<string, HTMLElement[]>();
+  cards.forEach(el => { const k = el.dataset.cat!; groups.set(k, [...(groups.get(k) || []), el]); });
+  const preview = new Set<HTMLElement>();
+  for (let r = 0; preview.size < LIMIT && r < cards.length; r++)
+    for (const g of groups.values()) if (g[r] && preview.size < LIMIT) preview.add(g[r]);
+  const render = () => {
+    const s = q.value.trim().toLowerCase(), c = tabs[cat].dataset.cat;
+    const collapse = !c && !s && !expanded;
+    let shown = 0;
+    cards.forEach(el => { const ok = (!c || el.dataset.cat === c) && (!s || el.dataset.q!.includes(s)); el.hidden = !ok || (collapse && !preview.has(el)); if (!el.hidden) shown++; });
+    more.hidden = !collapse;
+    empty.hidden = shown > 0;
+    tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(j === cat)); b.tabIndex = j === cat ? 0 : -1; });
+  };
+  tabs.forEach((b, i) => b.addEventListener('click', () => { cat = i; render(); }));
+  seg.addEventListener('keydown', e => {
+    const n = tabs.length, i = e.key === 'ArrowRight' ? (cat + 1) % n : e.key === 'ArrowLeft' ? (cat - 1 + n) % n : -1;
+    if (i >= 0) { e.preventDefault(); cat = i; render(); tabs[i].focus(); }
+  });
+  q.addEventListener('input', render);
+  more.addEventListener('click', () => { expanded = true; render(); more.blur(); });
+  render();
+</script>
