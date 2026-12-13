@@ -8,16 +8,19 @@ import DemoForm from '../components/home/DemoForm.astro';
 import { MODS } from '../data/modules';
 import { SITE } from '../data/site';
 import Num from '../components/Num.astro';
+import Compliance from '../components/Compliance.astro';
 import CountUp from '../components/CountUp.astro';
 import { HERO } from '../data/wrapped';
 
-const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','Fingerprint BPJS','SATUSEHAT','INA-CBG','iDRG','PACS','LIS','Tanda tangan elektronik'];
+const MQ = ['BPJS VClaim','SEP & Rujukan','Antrean Online','Mobile JKN','i-Care JKN','Aplicares','PCare','RME BPJS','Apotek Online','Fingerprint BPJS','SATUSEHAT 19/19','INA-CBG','iDRG','PACS','LIS','Tanda tangan elektronik'];
 const INT: [string, string, string, string, string][] = [
   ['#17b3ac','VC','BPJS Kesehatan','VClaim & SEP','Cek peserta, SEP, rujukan, surat kontrol, dan SPRI dari pendaftaran.'],
   ['#17b3ac','JKN','BPJS Kesehatan','Antrean Online & Mobile JKN','Antrean dan task ID terkirim otomatis, atur kuota & blokir jadwal.'],
   ['#17b3ac','iC','BPJS Kesehatan','i-Care & Aplicares','Riwayat pelayanan JKN untuk dokter dan update ketersediaan bed.'],
   ['#17b3ac','FP','BPJS Kesehatan','PCare & fingerprint','Validasi peserta dan sidik jari di loket maupun anjungan.'],
-  ['#0b6bcb','SS','Kemenkes','SATUSEHAT','Sinkron ID pasien & dokter, kirim data kunjungan ke platform nasional.'],
+  ['#17b3ac','AO','BPJS Kesehatan','Apotek Online','Resep dan klaim obat kronis terkirim langsung dari farmasi.'],
+  ['#17b3ac','RM','BPJS Kesehatan','RME BPJS','Rekam medis elektronik pasien JKN terkirim ke BPJS otomatis.'],
+  ['#0b6bcb','SS','Kemenkes','SATUSEHAT 19/19 resource','Semua indikator terpenuhi: kunjungan, diagnosis, resep, lab, radiologi, hingga episode perawatan.'],
   ['#0b6bcb','CBG','Kemenkes','INA-CBG & iDRG','Grouping dan berkas klaim sesuai ketentuan tarif terbaru.'],
   ['#d6336c','PX','Alat medis','PACS radiologi','Order ke modality, gambar & hasil tampil di RME dan casemix.'],
   ['#d6336c','LIS','Alat medis','LIS laboratorium','Bridging dua arah dengan sistem dan analyzer lab.'],
@@ -30,8 +33,8 @@ const PLANS: [string, string, string, string[], boolean][] = [
   ['RS besar & jaringan','Enterprise','Integrasi penuh dan otomasi tingkat lanjut.',['Semua di Profesional','PACS radiologi & hasil via tautan','Tanda tangan elektronik dokumen','iDRG, notifikasi realtime, audit log','Kustomisasi alur & pendampingan khusus'],false],
 ];
 const FAQ: [string, string][] = [
-  ['Apakah sudah bridging dengan BPJS Kesehatan?','Ya. Tersedia VClaim (SEP, rujukan, surat kontrol), Antrean Online dan Mobile JKN, i-Care, Aplicares, PCare, serta verifikasi fingerprint di loket dan anjungan.'],
-  ['Apakah terhubung dengan SATUSEHAT?','Ya. Sistem menyinkronkan ID pasien dan dokter, lalu mengirim data kunjungan ke platform SATUSEHAT Kemenkes.'],
+  ['Apakah sudah bridging dengan BPJS Kesehatan?','Ya, seluruh layanan BPJS sudah terhubung: VClaim (SEP, rujukan, surat kontrol), Antrean Online dan Mobile JKN, Aplicares, PCare, i-Care, RME BPJS, Apotek Online, serta verifikasi fingerprint di loket dan anjungan.'],
+  ['Apakah terhubung dengan SATUSEHAT?','Ya, dan sudah memenuhi semua indikator: 19 dari 19 resource SATUSEHAT berhasil dikirim di environment production, mulai dari Encounter, Condition, Observation, MedicationRequest, ServiceRequest, DiagnosticReport, ImagingStudy, hingga EpisodeOfCare.'],
   ['Bisakah saya memilih modul yang dibutuhkan saja?','Bisa. Sistem bersifat modular. Mulai dari modul inti, lalu tambahkan modul lain seperti casemix, PACS, atau akuntansi kapan saja tanpa migrasi ulang.'],
   ['Dipasang di server sendiri atau cloud?','Aplikasi berbasis web, sehingga bisa dipasang di server lokal rumah sakit maupun di cloud, lalu diakses lewat browser dari setiap unit.'],
   ['Bagaimana dengan data dari sistem lama?','Data pasien, master tarif, obat, dan dokter dapat dimigrasikan. Tim kami membantu pemetaan data sebelum go-live.'],
@@ -185,6 +188,7 @@ const jsonld = {
     <div class="ints">
       {INT.map(([c, a, g, t, d]) => <div class="in"><div class="lo" style={`--c:${c}`}>{a}</div><small>{g}</small><h3>{t}</h3><p>{d}</p></div>)}
     </div>
+    <Compliance />
   </div>
 </section>
 

@@ -19,7 +19,7 @@ export const YEARLY: Stat[] = [
 export const INTEG: Stat[] = [
   { n: 1389498, l: 'BPJS Kesehatan', s: 'panggilan API: VClaim, Aplicares, Antrean Online, i-Care', i: 'shield' },
   { n: 257286, l: 'Mobile JKN / Antrean Online', s: 'antrean online diproses', i: 'screen' },
-  { n: 11955303, l: 'SATUSEHAT', s: 'catatan terkirim, semua resource aktif', i: 'heart' },
+  { n: 11955303, l: 'SATUSEHAT', s: 'catatan terkirim, 19 dari 19 resource aktif', i: 'heart' },
   { n: 38420, l: 'Aplicares', s: 'pembaruan ketersediaan kamar', i: 'bed' },
 ];
 
@@ -45,7 +45,7 @@ export const JOBS = ['Antrean bundle klaim', 'Sinkron SATUSEHAT', 'Update kamar 
 export const NEW_FEATURES = ['Casemix bundle', 'Resource baru SATUSEHAT', 'Bridging LIS', 'Bridging RIS', 'Dukungan iDRG', 'Peningkatan security'];
 
 export const ROADMAP: { t: string; i: string; x: string[] }[] = [
-  { t: 'Roadmap Medicine', i: 'chart', x: ['iDRG penuh', 'Modul laporan manajemen', 'Integrasi E-Klaim dan apotek online', 'Aplikasi mobile pasien'] },
+  { t: 'Roadmap Medicine', i: 'chart', x: ['iDRG penuh', 'Modul laporan manajemen', 'Integrasi E-Klaim', 'Aplikasi mobile pasien'] },
   { t: 'AI untuk layanan kesehatan', i: 'sparkle', x: ['Ringkasan rekam medis otomatis', 'Bantuan koding diagnosis', 'Prediksi pasien tidak hadir'] },
   { t: 'Integrasi lebih luas', i: 'grid', x: ['LIS dan PACS', 'E-klaim asuransi swasta', 'SATUSEHAT lanjutan'] },
   { t: 'Lebih aman dan andal', i: 'shield', x: ['Audit log menyeluruh', 'Two-factor authentication (2FA)'] },

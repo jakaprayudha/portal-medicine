@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { SATUSEHAT, BPJS } from '../data/compliance';
+const n = SATUSEHAT.resources.length;
+---
+<div class="cpl">
+  <div class="cp ss">
+    <div class="cp-h">
+      <div class="ring" role="img" aria-label={`${n} dari ${n} resource SATUSEHAT terkirim`}>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle class="on" cx="60" cy="60" r="52" /></svg>
+        <span><strong>{n}/{n}</strong><small>resource</small></span>
+      </div>
+      <div>
+        <span class="cp-tag"><Icon name="check" /> Semua indikator terpenuhi</span>
+        <h3>SATUSEHAT Kemenkes</h3>
+        <p>Seluruh {n} resource FHIR berhasil dikirim di environment {SATUSEHAT.env}. Data per {SATUSEHAT.updated}.</p>
+      </div>
+    </div>
+    <ul class="cp-list">
+      {SATUSEHAT.resources.map(([id, en]) => <li><Icon name="check" /><span>{id} <small>{en}</small></span></li>)}
+    </ul>
+  </div>
+  <div class="cp bp">
+    <div class="cp-h">
+      <div class="ring bp-r" aria-hidden="true"><span><strong style="font-size:22px">Semua</strong><small>layanan</small></span></div>
+      <div>
+        <span class="cp-tag"><Icon name="check" /> Seluruh layanan aktif</span>
+        <h3>BPJS Kesehatan</h3>
+        <p>Semua web service BPJS yang dibutuhkan rumah sakit sudah terhubung dan berjalan otomatis dari dalam SIMRS.</p>
+      </div>
+    </div>
+    <ul class="cp-bp">
+      {BPJS.map(([t, d]) => <li><Icon name="check" /><span><b>{t}</b><small>{d}</small></span></li>)}
+    </ul>
+    <p class="cp-more">serta layanan BPJS lainnya sesuai kebutuhan fasilitas.</p>
+  </div>
+</div>
