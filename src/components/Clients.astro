@@ -1,5 +1,13 @@
 ---
-import { CLIENTS } from '../data/clients';
+import fs from 'node:fs';
+import path from 'node:path';
+import { CLIENTS, clientSlug } from '../data/clients';
+const DIR = path.resolve('public/klien');
+const logoOf = (n: string) => {
+  const slug = clientSlug(n);
+  for (const ext of ['svg', 'png', 'webp', 'jpg', 'jpeg']) if (fs.existsSync(path.join(DIR, `${slug}.${ext}`))) return `/klien/${slug}.${ext}`;
+  return '';
+};
 interface Props { title?: string }
 const { title = 'Dipercaya rumah sakit pengguna Medicine' } = Astro.props;
 const split = (n: string) => { const m = n.match(/^(RSUD|RSU|RS|Klinik)\s+(.*)$/); return m ? [m[1], m[2]] : ['', n]; };
@@ -8,7 +16,7 @@ const split = (n: string) => { const m = n.match(/^(RSUD|RSU|RS|Klinik)\s+(.*)$/
   <p class="cli-t">{title}</p>
   <ul>
     {CLIENTS.map(c => { const [k, n] = split(c); return (
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2 21h20M12 7v6M9 10h6M9 21v-4h6v4"/></svg><span>{k && <small>{k}</small>}{n}</span></li>
+      <li class={logoOf(c) ? 'lg' : undefined}>{logoOf(c) ? <img src={logoOf(c)} alt={`Logo ${c}`} width="40" height="40" loading="lazy" /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2 21h20M12 7v6M9 10h6M9 21v-4h6v4"/></svg>}<span>{k && <small>{k}</small>}{n}</span></li>
     ); })}
     <li class="more"><span>dan fasilitas kesehatan lainnya</span></li>
   </ul>
