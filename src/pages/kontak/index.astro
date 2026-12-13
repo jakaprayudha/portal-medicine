@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { SITE, waLink, waNumber } from '../../data/site';
+
+const title = `Kontak · ${SITE.name}`;
+const description = `Hubungi tim ${SITE.name} untuk demo SIMRS, penawaran harga, dukungan teknis, atau kerja sama. Respons cepat lewat WhatsApp.`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const tel = waNumber();
+const telShown = tel.replace(/^62/, '0').replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3');
+const wa = waLink(SITE.waGreeting);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ContactPage', name: title, description, inLanguage: 'id-ID', url: abs('/kontak/') },
+    { '@type': 'Organization', name: SITE.company || SITE.name, url: abs('/'), logo: abs('/logo.png'),
+      ...(SITE.email ? { email: SITE.email } : {}), ...(SITE.address ? { address: SITE.address } : {}),
+      contactPoint: tel ? [{ '@type': 'ContactPoint', telephone: '+' + tel, contactType: 'sales', availableLanguage: ['id'] }] : undefined },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} active="kontak"
+  search={`Kontak ${SITE.name}: WhatsApp ${telShown}, formulir pesan untuk demo, harga, dukungan teknis, dan kerja sama.`}>
+<section class="dh soft">
+  <div class="wrap kt">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><span>Kontak</span></nav>
+      <h1>Ada yang bisa kami bantu?</h1>
+      <p class="lead">Tanya soal modul, harga, atau implementasi. Tim kami membalas lewat WhatsApp.</p>
+      <div class="kch">
+        {wa && <a class="kc" href={wa} target="_blank" rel="noopener">
+          <span class="wi wa-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+          <span><small>WhatsApp</small><b>{telShown}</b></span><Icon name="arrow" />
+        </a>}
+        {SITE.email && <a class="kc" href={`mailto:${SITE.email}`}>
+          <span class="wi"><Icon name="doc" /></span><span><small>Email</small><b>{SITE.email}</b></span><Icon name="arrow" />
+        </a>}
+        {SITE.address && <a class="kc" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`} target="_blank" rel="noopener">
+          <span class="wi"><Icon name="grid" /></span><span><small>Alamat</small><b>{SITE.address}</b></span><Icon name="arrow" />
+        </a>}
+        <a class="kc" href="/#demo" data-demo>
+          <span class="wi"><Icon name="cal" /></span><span><small>Demo gratis</small><b>Jadwalkan demo SIMRS</b></span><Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Sebelum menghubungi</span><h2>Mungkin jawabannya ada di sini</h2></div>
+    <div class="wr-road">
+      <a class="wc col klink" href="/modul/"><span class="wi"><Icon name="grid" /></span><b>Daftar modul</b><p>Fitur, alur kerja, dan integrasi setiap modul.</p></a>
+      <a class="wc col klink" href="/#paket"><span class="wi"><Icon name="wallet" /></span><b>Paket</b><p>Pilihan paket Esensial, Profesional, dan Enterprise.</p></a>
+      <a class="wc col klink" href="/#faq"><span class="wi"><Icon name="check" /></span><b>Pertanyaan umum</b><p>Bridging BPJS, SATUSEHAT, server, dan implementasi.</p></a>
+      <a class="wc col klink" href="/tentang/"><span class="wi"><Icon name="users" /></span><b>Tentang kami</b><p>Siapa kami dan bagaimana kami bekerja dengan rumah sakit.</p></a>
+    </div>
+  </div>
+</section>
+</Base>

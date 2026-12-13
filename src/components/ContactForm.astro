@@ -1,0 +1,59 @@
+---
+import { SITE, waNumber } from '../data/site';
+const TOPICS = ['Jadwalkan demo', 'Penawaran harga', 'Dukungan teknis (pengguna)', 'Kerja sama / kemitraan', 'Lainnya'];
+---
+<form id="cf" novalidate data-wa={waNumber()} data-brand={SITE.name}>
+  <h3>Kirim pesan</h3>
+  <div class="fl">
+    <select id="c-topik" name="topik">{TOPICS.map(t => <option>{t}</option>)}</select>
+    <label for="c-topik">Topik</label>
+  </div>
+  <div class="r2">
+    <div class="fl"><input id="c-nama" name="nama" placeholder=" " autocomplete="name" required /><label for="c-nama">Nama lengkap</label></div>
+    <div class="fl"><input id="c-hp" name="hp" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required /><label for="c-hp">Nomor WhatsApp</label></div>
+  </div>
+  <div class="fl"><input id="c-org" name="org" placeholder=" " autocomplete="organization" /><label for="c-org">Instansi / fasilitas (opsional)</label></div>
+  <div class="fl"><textarea id="c-pesan" name="pesan" placeholder=" " required></textarea><label for="c-pesan">Pesan</label></div>
+  <button class="btn b1" type="submit">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    Kirim via WhatsApp
+  </button>
+  <p class="note" style="margin:-4px 0 0;color:var(--mute);font-size:13.5px">Pesan akan terbuka di WhatsApp, tinggal tekan Kirim. Data Anda diproses sesuai <a href="/kebijakan-privasi/" style="color:inherit;font-weight:600">Kebijakan Privasi</a>.</p>
+  <p class="fmsg" id="c-msg" role="status"></p>
+</form>
+<script>
+  const f = document.getElementById('cf') as HTMLFormElement, msg = document.getElementById('c-msg')!;
+  const $ = (id: string) => document.getElementById('c-' + id) as HTMLInputElement;
+  const t = new URLSearchParams(location.search).get('topik');
+  if (t) { const o = [...$('topik').options].find(o => o.text.toLowerCase().startsWith(t.toLowerCase())); if (o) o.selected = true; }
+  f.addEventListener('input', e => (e.target as Element).closest('.fl')?.classList.remove('err'));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = (s: string, el?: HTMLElement) => { msg.className = 'fmsg bad'; msg.textContent = s; el?.focus(); };
+    const miss = [...f.querySelectorAll<HTMLInputElement>('[required]')].filter(x => !x.value.trim());
+    miss.forEach(x => x.closest('.fl')!.classList.add('err'));
+    if (miss.length) return bad('Lengkapi nama, nomor WhatsApp, dan pesan.', miss[0]);
+    const hp = $('hp').value.replace(/\D/g, '');
+    if (hp.length < 9 || hp.length > 15) { $('hp').closest('.fl')!.classList.add('err'); return bad('Nomor WhatsApp tidak valid. Contoh: 0812 3456 7890.', $('hp')); }
+    const to = f.dataset.wa;
+    if (!to) return bad('Nomor WhatsApp tujuan belum diatur di src/data/site.ts.');
+    const v = (id: string) => $(id).value.trim();
+    const text = [
+      `Halo tim ${f.dataset.brand}.`, '',
+      'Topik: ' + v('topik'),
+      'Nama: ' + v('nama'),
+      ...(v('org') ? ['Instansi: ' + v('org')] : []),
+      'WhatsApp: ' + v('hp'), '',
+      v('pesan'),
+    ].join('\n');
+    const url = `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
+    let w: Window | null = null;
+    try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch {}
+    msg.className = 'fmsg ok';
+    msg.textContent = w ? 'WhatsApp sudah dibuka dengan pesan siap kirim. Tekan Kirim di WhatsApp untuk menyelesaikan. ' : 'Klik tautan ini untuk membuka WhatsApp dengan pesan siap kirim: ';
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = w ? 'Buka lagi' : 'Buka WhatsApp';
+    a.style.cssText = 'font-weight:700;color:var(--em-d)';
+    msg.append(a);
+  });
+</script>

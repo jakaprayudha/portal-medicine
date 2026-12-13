@@ -21,8 +21,9 @@ interface Props {
 }
 const { title, description, search, jsonld, module, active, home = false, noindex = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const NAV = [['fitur', 'Fitur'], ['modul', 'Modul'], ['alur', 'Alur pasien'], ['integrasi', 'Integrasi'], ['paket', 'Paket'], ['faq', 'FAQ']];
-const href = (id: string) => (home ? `#${id}` : id === 'modul' ? '/modul/' : `/#${id}`);
+const NAV = [['fitur', 'Fitur'], ['modul', 'Modul'], ['alur', 'Alur pasien'], ['integrasi', 'Integrasi'], ['paket', 'Paket'], ['faq', 'FAQ'], ['tentang', 'Tentang'], ['kontak', 'Kontak']];
+const PAGES = ['tentang', 'kontak'];
+const href = (id: string) => (PAGES.includes(id) ? `/${id}/` : home ? `#${id}` : id === 'modul' ? '/modul/' : `/#${id}`);
 ---
 <!doctype html>
 <html lang="id">
@@ -73,6 +74,8 @@ const href = (id: string) => (home ? `#${id}` : id === 'modul' ? '/modul/' : `/#
         {CATS.map(c => <a href={`/modul/#${catSlug(c)}`}>{c}</a>)}
       </nav>
       <nav aria-label="Informasi">
+        <a href="/tentang/">Tentang kami</a>
+        <a href="/kontak/">Kontak</a>
         <a href="/wrapped-2026/">Medicine Wrapped 2026</a>
         <a href="/kebijakan-privasi/">Kebijakan privasi</a>
       </nav>

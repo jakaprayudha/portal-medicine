@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Num from '../../components/Num.astro';
+import CountUp from '../../components/CountUp.astro';
+import { SITE } from '../../data/site';
+import { MODS } from '../../data/modules';
+import { YEAR, HERO } from '../../data/wrapped';
+
+const title = `Tentang kami · ${SITE.name}`;
+const description = `${SITE.name} membangun SIMRS terintegrasi untuk rumah sakit dan klinik di Indonesia. Dipakai 2.177 tenaga medis dan staf di 40+ fasilitas kesehatan.`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', name: title, description, inLanguage: 'id-ID', url: abs('/tentang/') },
+    { '@type': 'BreadcrumbList', itemListElement: [['Beranda', '/'], ['Tentang kami', '/tentang/']].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) },
+  ],
+};
+const VALUES = [
+  { i: 'steth', t: 'Lahir dari lapangan', d: 'Setiap fitur dikembangkan bersama rumah sakit pengguna, dari loket pendaftaran sampai ruang casemix. Alur mengikuti cara kerja nyata, bukan sebaliknya.' },
+  { i: 'grid', t: 'Satu data, semua unit', d: 'Rekam medis, penunjang, farmasi, kasir, dan akuntansi memakai satu basis data. Tidak ada input ulang dan tidak ada data yang tercecer.' },
+  { i: 'shield', t: 'Aman dan patuh regulasi', d: 'Terhubung dengan BPJS Kesehatan dan SATUSEHAT, dilengkapi audit log dan tanda tangan elektronik untuk dokumen medis.' },
+  { i: 'sparkle', t: 'Terus berkembang', d: `Lebih dari 2.600 pembaruan dan fitur baru dirilis sepanjang ${YEAR}, mengikuti regulasi seperti iDRG dan kebutuhan rumah sakit.` },
+];
+const STEPS = [
+  { t: 'Demo & analisis kebutuhan', d: 'Kami pelajari alur pelayanan, jumlah unit, dan sistem yang dipakai saat ini.' },
+  { t: 'Konfigurasi & migrasi data', d: 'Modul diaktifkan sesuai kebutuhan. Data pasien, tarif, obat, dan dokter dipindahkan dari sistem lama.' },
+  { t: 'Pelatihan pengguna', d: 'Petugas setiap unit dilatih sesuai perannya, dari pendaftaran sampai manajemen.' },
+  { t: 'Go-live & pendampingan', d: 'Tim kami mendampingi saat sistem mulai dipakai, lalu menjaga sistem tetap berjalan termasuk malam dan akhir pekan.' },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} active="tentang"
+  search={`Tentang ${SITE.name}: misi, nilai, angka pemakaian, dan cara kami mengimplementasikan SIMRS di rumah sakit.`}>
+<section class="dh soft">
+  <div class="wrap ab">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><Icon name="arrow" /><span>Tentang kami</span></nav>
+      <span class="eyb">Tentang {SITE.short}</span>
+      <h1 style="margin-top:16px">Kami membangun SIMRS agar tenaga kesehatan bisa <span class="hl">fokus pada pasien</span></h1>
+      <p class="lead">{SITE.company ? `${SITE.company} mengembangkan ${SITE.name}` : SITE.name + ' adalah'} sistem informasi manajemen rumah sakit yang menghubungkan pelayanan klinis, penunjang, keuangan, dan manajemen dalam satu platform.</p>
+      <div class="cta"><a class="btn b1" href="/kontak/">Hubungi kami <Icon name="arrow" /></a><a class="btn b2" href="/wrapped-2026/">Lihat Wrapped {YEAR}</a></div>
+    </div>
+    <div class="ab-card">
+      <img src="/logo.png" width="300" height="64" alt={SITE.name} />
+      <p>Healthcare Information System</p>
+      <ul>
+        {HERO.map(s => <li><strong><Num s={s} /></strong><span>{s.l}</span></li>)}
+        <li><strong>{MODS.length}</strong><span>modul terintegrasi</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap ab-mis">
+    <div class="head" style="margin:0"><span class="eyb">Misi kami</span><h2>Pelayanan lebih cepat, kerja manual berkurang</h2></div>
+    <div class="prose" style="margin:0">
+      <p>Di banyak rumah sakit, satu pasien masih melewati banyak kertas, telepon antarunit, dan input ulang di aplikasi yang berbeda. Akibatnya antrean panjang, berkas klaim tidak lengkap, dan laporan terlambat.</p>
+      <p>{SITE.name} hadir untuk menyatukan semua itu. Dari anjungan mandiri sampai klaim BPJS, setiap langkah tercatat sekali dan langsung tersedia bagi unit berikutnya. Hasilnya terlihat dari angka {YEAR}: kelengkapan berkas klaim naik dari 78% menjadi 99%, dan waktu pendaftaran rata-rata hemat 8 menit per pasien.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Yang kami pegang</span><h2>Prinsip kerja kami</h2></div>
+    <div class="wr-road">
+      {VALUES.map(v => <div class="wc col"><span class="wi"><Icon name={v.i} /></span><b>{v.t}</b><p>{v.d}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="eyb">Cara kami bekerja</span><h2>Dari demo sampai go-live</h2>
+      <p class="lead">Jadwal disusun bersama tim rumah sakit agar pelayanan tetap berjalan selama transisi.</p></div>
+    <ol class="ab-steps">
+      {STEPS.map((s, i) => <li><em>{i + 1}</em><b>{s.t}</b><p>{s.d}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="cb">
+    <div><h2 style="font-size:clamp(26px,3vw,38px)">Mari berdiskusi tentang rumah sakit Anda</h2><p>Ceritakan kebutuhan Anda, kami siapkan demo dengan alur yang sesuai.</p></div>
+    <a class="btn b1" href="/kontak/">Hubungi kami <Icon name="arrow" /></a>
+  </div></div>
+</section>
+<CountUp />
+</Base>
