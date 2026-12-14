@@ -6,7 +6,7 @@ export const SITE = {
   whatsapp: '082166524717',
   /** Identitas pengendali data untuk Kebijakan Privasi. Isi bila sudah ada. */
   company: '',
-  email: '',
+  email: 'halo@sehatdigital.id',
   address: '',
   waGreeting: 'Halo Admin Medicine Enterprise, saya ingin tahu lebih lanjut tentang SIMRS Medicine.',
   locale: 'id_ID',
