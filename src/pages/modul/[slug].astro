@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ModCard from '../../components/ModCard.astro';
 import { MODS, CATS, CAT_TINT, bySlug, type Mod } from '../../data/modules';
-import { SITE } from '../../data/site';
+import { SITE, waLink } from '../../data/site';
 
 export const getStaticPaths = (() => MODS.map((m, i) => ({
   params: { slug: m.s },
@@ -13,6 +13,7 @@ export const getStaticPaths = (() => MODS.map((m, i) => ({
 
 interface Props { m: Mod; prev: Mod; next: Mod }
 const { m, prev, next } = Astro.props;
+const chat = waLink(`Halo Admin ${SITE.name}, saya ingin tahu lebih lanjut tentang modul ${m.n}.`) || '/#demo';
 
 const cut = (s: string, n: number) => {
   if (s.length <= n) return s;
@@ -35,7 +36,7 @@ const related = m.r.map(s => bySlug[s]).filter(Boolean);
 const [tint, tc] = CAT_TINT[m.c] ?? ['#d9f4f2', '#0a7f79'];
 ---
 <Base title={title} description={description} jsonld={jsonld} module={m.n} active="modul"
-  search={`Halaman detail modul ${m.n} dari SIMRS ${SITE.name}: fitur utama, alur kerja, pengguna, integrasi, modul terkait, mockup layar, dan tombol minta demo.`}>
+  search={`Halaman detail modul ${m.n} dari SIMRS ${SITE.name}: fitur utama, alur kerja, pengguna, integrasi, modul terkait, mockup layar, dan tombol Chat Admin.`}>
 
 <section class="dh soft">
   <div class="wrap">
@@ -44,7 +45,7 @@ const [tint, tc] = CAT_TINT[m.c] ?? ['#d9f4f2', '#0a7f79'];
       <div class="dic" style={`--tint:${tint};--tc:${tc}`}><Icon name={m.i} /></div>
       <h1>{m.n}</h1>
       <p class="lead">{m.t}</p>
-      <div class="cta"><a class="btn b1" href="/#demo" data-demo>Minta demo modul ini <Icon name="arrow" w={2.4} /></a><a class="btn b2" href="#fitur">Lihat fitur</a></div>
+      <div class="cta"><a class="btn b1" href={chat} target="_blank" rel="noopener">Chat Admin soal modul ini <Icon name="arrow" w={2.4} /></a><a class="btn b2" href="#fitur">Lihat fitur</a></div>
       <div class="sw">
         <label for="pick">Pindah modul</label>
         <select id="pick">
@@ -111,8 +112,8 @@ const [tint, tc] = CAT_TINT[m.c] ?? ['#d9f4f2', '#0a7f79'];
 <section class="band cband">
   <div class="wrap">
     <div class="cb">
-      <div><h2 style="font-size:clamp(26px,3vw,38px)">Lihat {m.n} berjalan</h2><p>Tim kami siapkan demo sesuai alur di rumah sakit Anda, lengkap dengan modul yang terhubung.</p></div>
-      <a class="btn b1" href="/#demo" data-demo>Minta demo <Icon name="arrow" w={2.4} /></a>
+      <div><h2 style="font-size:clamp(26px,3vw,38px)">Lihat {m.n} berjalan</h2><p>Tanyakan detail modul ini ke admin kami, termasuk modul lain yang terhubung.</p></div>
+      <a class="btn b1" href={chat} target="_blank" rel="noopener">Chat Admin <Icon name="arrow" w={2.4} /></a>
     </div>
   </div>
 </section>

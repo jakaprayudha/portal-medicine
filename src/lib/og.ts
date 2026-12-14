@@ -76,7 +76,7 @@ async function draw(s: OgSpec): Promise<Buffer> {
     h('div', { width: 1072, height: 52, alignItems: 'center', justifyContent: 'space-between' },
       h('div', { gap: 10 }, ...(s.chips ?? ['BPJS lengkap', 'SATUSEHAT 19/19', 'PACS Philips Vue', 'LIS BYOSIS']).map(c =>
         h('div', { alignItems: 'center', gap: 8, fontSize: 19, fontWeight: 700, color: TEAL_D, background: '#ffffff', border: '1.5px solid #c9f1ee', borderRadius: 999, padding: '8px 16px' }, img(CHECK, { width: 20, height: 20 }), c))),
-      h('div', { fontSize: 20, fontWeight: 700, color: '#ffffff', backgroundImage: `linear-gradient(135deg, ${TEAL}, #0f958f)`, borderRadius: 999, padding: '12px 24px' }, 'Demo gratis')),
+      h('div', { fontSize: 20, fontWeight: 700, color: '#ffffff', backgroundImage: `linear-gradient(135deg, ${TEAL}, #0f958f)`, borderRadius: 999, padding: '12px 24px' }, 'Chat Admin')),
   );
   const svg = await satori(tree as never, { width: 1200, height: 630, fonts: FONTS });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();

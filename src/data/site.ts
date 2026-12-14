@@ -2,13 +2,13 @@
 export const SITE = {
   name: 'Medicine Enterprise',
   short: 'Medicine',
-  /** Nomor WhatsApp tujuan (format 08… atau 628…). Dipakai tombol melayang & formulir demo. */
+  /** Nomor WhatsApp admin (format 08… atau 628…). Dipakai tombol Chat Admin, tombol melayang & formulir. */
   whatsapp: '081994212230',
   /** Identitas pengendali data untuk Kebijakan Privasi. Isi bila sudah ada. */
   company: '',
   email: '',
   address: '',
-  waGreeting: 'Halo tim Medicine Enterprise, saya ingin bertanya tentang SIMRS.',
+  waGreeting: 'Halo Admin Medicine Enterprise, saya ingin tahu lebih lanjut tentang SIMRS Medicine.',
   locale: 'id_ID',
 };
 

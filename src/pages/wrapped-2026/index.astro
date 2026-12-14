@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Num from '../../components/Num.astro';
 import CountUp from '../../components/CountUp.astro';
 import Compliance from '../../components/Compliance.astro';
-import { SITE } from '../../data/site';
+import { SITE, waLink } from '../../data/site';
 import { YEAR, HERO, YEARLY, INTEG, TOP, OPS, JOBS, NEW_FEATURES, ROADMAP } from '../../data/wrapped';
 
 const title = `Medicine Wrapped ${YEAR}: angka dan pencapaian SIMRS · ${SITE.name}`;
@@ -117,8 +117,8 @@ const jsonld = {
 
 <section class="band" style="padding-top:0">
   <div class="wrap"><div class="cb">
-    <div><h2 style="font-size:clamp(26px,3vw,38px)">Jadikan rumah sakit Anda bagian dari angka {YEAR + 1}</h2><p>Jadwalkan demo gratis, kami tunjukkan alurnya dengan data contoh.</p></div>
-    <a class="btn b1" href="/#demo" data-demo>Jadwalkan demo gratis <Icon name="arrow" /></a>
+    <div><h2 style="font-size:clamp(26px,3vw,38px)">Jadikan rumah sakit Anda bagian dari angka {YEAR + 1}</h2><p>Chat admin kami untuk tahu lebih lanjut tentang SIMRS Medicine.</p></div>
+    <a class="btn b1" href={waLink(SITE.waGreeting) || '/#demo'} target="_blank" rel="noopener">Chat Admin <Icon name="arrow" /></a>
   </div></div>
 </section>
 <CountUp />

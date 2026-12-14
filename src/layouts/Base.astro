@@ -2,7 +2,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import WhatsApp from '../components/WhatsApp.astro';
-import { SITE } from '../data/site';
+import { SITE, waLink } from '../data/site';
 import { CATS, catSlug } from '../data/modules';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
   /** Teks claude:search / ringkasan untuk mesin pencari internal. */
   search?: string;
   jsonld?: Record<string, unknown>;
-  /** Nama modul, bila halaman modul (dipakai WA & prefill demo). */
+  /** Nama modul, bila halaman modul (dipakai WA & isian formulir). */
   module?: string;
   /** Item menu yang aktif. */
   active?: string;
@@ -20,6 +20,8 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, search, jsonld, module, active, home = false, noindex = false } = Astro.props;
+// Tombol Chat Admin langsung ke WhatsApp; bila nomor belum diatur, ke formulir di beranda.
+const chatHref = waLink(module ? `Halo Admin ${SITE.name}, saya ingin tahu lebih lanjut tentang modul ${module}.` : SITE.waGreeting) || (home ? '#demo' : '/#demo');
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogSlug = noindex ? 'home' : Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 const ogImage = Astro.site ? new URL(`/og/${ogSlug}.png`, Astro.site).href : `/og/${ogSlug}.png`;
@@ -62,7 +64,7 @@ const href = (id: string) => (PAGES.includes(id) ? `/${id}/` : home ? `#${id}` :
       <ul id="links">
         {NAV.map(([id, label]) => <li><a href={href(id)} class={active === id ? 'on' : undefined}>{label}</a></li>)}
       </ul>
-      <a class="btn b1" href={home ? '#demo' : '/#demo'} data-demo>Minta demo</a>
+      <a class="btn b1" href={chatHref} target="_blank" rel="noopener">Chat Admin</a>
       <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="sheet">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -70,7 +72,7 @@ const href = (id: string) => (PAGES.includes(id) ? `/${id}/` : home ? `#${id}` :
   </header>
   <div class="sheet" id="sheet">
     {NAV.map(([id, label]) => <a href={href(id)}>{label}</a>)}
-    <a class="btn b1" href={home ? '#demo' : '/#demo'} data-demo>Minta demo</a>
+    <a class="btn b1" href={chatHref} target="_blank" rel="noopener">Chat Admin</a>
   </div>
 
   <main><slot /></main>
@@ -104,7 +106,7 @@ const href = (id: string) => (PAGES.includes(id) ? `/${id}/` : home ? `#${id}` :
     const onScroll = () => { nav.classList.toggle('s', scrollY > 20 || !!document.body.dataset.module || location.pathname !== '/'); tt.classList.toggle('v', scrollY > 800); };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     tt.addEventListener('click', () => scrollTo({ top: 0 }));
-    // catatan demo dari halaman modul
+    // catatan modul untuk formulir di beranda
     document.addEventListener('click', e => {
       const name = document.body.dataset.module;
       if (name && (e.target as Element).closest('[data-demo]')) { try { sessionStorage.setItem('demoNote', 'Tertarik modul ' + name + '.'); } catch {} }

@@ -5,7 +5,7 @@ import ContactForm from '../../components/ContactForm.astro';
 import { SITE, waLink, waNumber } from '../../data/site';
 
 const title = `Kontak · ${SITE.name}`;
-const description = `Hubungi tim ${SITE.name} untuk demo SIMRS, penawaran harga, dukungan teknis, atau kerja sama. Respons cepat lewat WhatsApp.`;
+const description = `Hubungi tim ${SITE.name} untuk info SIMRS, penawaran harga, dukungan teknis, atau kerja sama. Respons cepat lewat WhatsApp.`;
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
 const tel = waNumber();
 const telShown = tel.replace(/^62/, '0').replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3');
@@ -21,7 +21,7 @@ const jsonld = {
 };
 ---
 <Base title={title} description={description} jsonld={jsonld} active="kontak"
-  search={`Kontak ${SITE.name}: WhatsApp ${telShown}, formulir pesan untuk demo, harga, dukungan teknis, dan kerja sama.`}>
+  search={`Kontak ${SITE.name}: WhatsApp ${telShown}, formulir pesan untuk info produk, harga, dukungan teknis, dan kerja sama.`}>
 <section class="dh soft">
   <div class="wrap kt">
     <div>
@@ -39,8 +39,8 @@ const jsonld = {
         {SITE.address && <a class="kc" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`} target="_blank" rel="noopener">
           <span class="wi"><Icon name="grid" /></span><span><small>Alamat</small><b>{SITE.address}</b></span><Icon name="arrow" />
         </a>}
-        <a class="kc" href="/#demo" data-demo>
-          <span class="wi"><Icon name="cal" /></span><span><small>Demo gratis</small><b>Jadwalkan demo SIMRS</b></span><Icon name="arrow" />
+        <a class="kc" href={waLink(SITE.waGreeting) || '/#demo'} target="_blank" rel="noopener">
+          <span class="wi"><Icon name="cal" /></span><span><small>Chat Admin</small><b>Tanya lebih lanjut tentang SIMRS</b></span><Icon name="arrow" />
         </a>
       </div>
     </div>

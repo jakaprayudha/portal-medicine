@@ -5,7 +5,7 @@ const NEEDS = ['Bridging BPJS','RME','Antrean & kiosk','Casemix','PACS','LIS','F
 const to = waNumber();
 ---
 <form id="f" novalidate data-wa={to} data-brand={SITE.name}>
-  <h3>Minta demo</h3>
+  <h3>Chat Admin</h3>
   <div class="r2">
     <div class="fl"><input id="nama" name="nama" placeholder=" " autocomplete="name" required /><label for="nama">Nama lengkap</label></div>
     <div class="fl"><input id="hp" name="hp" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required /><label for="hp">Nomor WhatsApp</label></div>
@@ -53,7 +53,7 @@ const to = waNumber();
     const v = (id: string) => $(id).value.trim();
     const needs = [...f.querySelectorAll<HTMLInputElement>('[name=need]:checked')].map(x => x.value);
     const text = [
-      `Halo tim ${f.dataset.brand}, saya ingin minta demo SIMRS.`, '',
+      `Halo Admin ${f.dataset.brand}, saya ingin tahu lebih lanjut tentang SIMRS.`, '',
       'Nama: ' + v('nama'),
       'Fasilitas: ' + v('rs') + ' (' + v('tipe') + ')',
       'WhatsApp: ' + v('hp'),

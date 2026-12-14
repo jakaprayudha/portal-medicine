@@ -6,7 +6,7 @@ import ModuleExplorer from '../components/home/ModuleExplorer.astro';
 import Journey from '../components/home/Journey.astro';
 import DemoForm from '../components/home/DemoForm.astro';
 import { MODS } from '../data/modules';
-import { SITE } from '../data/site';
+import { SITE, waLink } from '../data/site';
 import Num from '../components/Num.astro';
 import Compliance from '../components/Compliance.astro';
 import Clients from '../components/Clients.astro';
@@ -55,7 +55,7 @@ const jsonld = {
 };
 ---
 <Base title={title} description={description} jsonld={jsonld} home
-  search="Landing page produk SIMRS Medicine Enterprise untuk rumah sakit: product tour interaktif, penjelajah modul, bento fitur, integrasi BPJS, SATUSEHAT dan PACS, alur pasien, paket, FAQ, dan formulir demo via WhatsApp. Gaya SaaS gelap-hijau.">
+  search="Landing page produk SIMRS Medicine Enterprise untuk rumah sakit: product tour interaktif, penjelajah modul, bento fitur, integrasi BPJS, SATUSEHAT dan PACS, alur pasien, paket, FAQ, dan formulir Chat Admin via WhatsApp. Gaya SaaS gelap-hijau.">
 
 <section class="band hero soft" id="top">
   <div class="wrap">
@@ -64,7 +64,7 @@ const jsonld = {
       <h1 class="fade d1"><span>Rumah sakit berjalan lebih cepat</span> dalam satu sistem</h1>
       <p class="lead fade d2">SIMRS lengkap dari anjungan sampai klaim BPJS. Rekam medis elektronik, penunjang, farmasi, kasir, dan akuntansi saling terhubung, sudah bridging BPJS, SATUSEHAT, PACS Philips Vue, dan LIS BYOSIS.</p>
       <div class="cta fade d3">
-        <a class="btn b1" href="#demo">Jadwalkan demo gratis <Icon name="arrow" w={2.4} /></a>
+        <a class="btn b1" href={waLink(SITE.waGreeting) || '#demo'} target="_blank" rel="noopener">Chat Admin <Icon name="arrow" w={2.4} /></a>
         <a class="btn b2" href="#fitur">Lihat fitur</a>
       </div>
       <div class="trust fade d4">
@@ -233,11 +233,11 @@ const jsonld = {
   <div class="wrap">
     <div class="ctc">
       <div>
-        <span class="eyb">Demo gratis</span>
+        <span class="eyb">Chat Admin</span>
         <h2 style="margin-top:12px">Lihat langsung dengan alur rumah sakit Anda</h2>
-        <p class="lead">Ceritakan kebutuhan Anda, tim kami menyiapkan demo sesuai alur layanan di fasilitas Anda.</p>
+        <p class="lead">Ceritakan kebutuhan Anda, admin kami bantu jelaskan alur dan modul yang sesuai dengan fasilitas Anda.</p>
         <ul class="chk">
-          {['Demo pada skenario yang Anda pilih','Migrasi data pasien dan master','Pelatihan petugas per unit sampai go-live'].map(t => <li><Icon name="check" w={3} />{t}</li>)}
+          {['Konsultasi sesuai skenario fasilitas Anda','Migrasi data pasien dan master','Pelatihan petugas per unit sampai go-live'].map(t => <li><Icon name="check" w={3} />{t}</li>)}
         </ul>
       </div>
       <DemoForm />
