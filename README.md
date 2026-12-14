@@ -37,3 +37,15 @@ Halaman modul (`/modul/<slug>/`) dibangkitkan otomatis dari `src/data/modules.ts
 ## Deploy
 
 Folder `dist/` berisi situs statis. Bisa di-upload ke hosting apa pun (cPanel, Nginx, Netlify, Vercel, Cloudflare Pages, GitHub Pages).
+
+## Deploy ke medicine.sehatdigital.id
+
+Website ini dilayani di **https://medicine.sehatdigital.id** (hosting Hostinger, folder `domains/sehatdigital.id/public_html/medicine`).
+
+```sh
+npm run deploy       # build dengan SITE_URL=https://medicine.sehatdigital.id lalu rsync ke server
+```
+
+- Butuh kunci SSH `~/.ssh/imzack_hostinger` yang terdaftar di hPanel → SSH Access.
+- `rsync --delete`: isi folder subdomain disamakan persis dengan `dist/`.
+- `public/.htaccess` ikut ter-upload (HTTPS, halaman 404, cache aset).

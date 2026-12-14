@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:prod": "SITE_URL=https://medicine.sehatdigital.id astro build",
+    "deploy": "npm run build:prod && rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e \"ssh -i ~/.ssh/imzack_hostinger -p 65002\" dist/ u197092344@145.79.14.156:domains/sehatdigital.id/public_html/medicine/"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
