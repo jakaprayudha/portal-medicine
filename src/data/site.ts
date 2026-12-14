@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Medicine Enterprise',
   short: 'Medicine',
   /** Nomor WhatsApp admin (format 08… atau 628…). Dipakai tombol Chat Admin, tombol melayang & formulir. */
-  whatsapp: '081994212230',
+  whatsapp: '082166524717',
   /** Identitas pengendali data untuk Kebijakan Privasi. Isi bila sudah ada. */
   company: '',
   email: '',
